@@ -34,24 +34,21 @@ public class CSVMapper {
     public Result csvToResult(String line, List<Member> memberList) {
         String[] tokens = line.split(delimiter, -1);
         String event = tokens[0];
-        String memberName = tokens[2];
+        Member member = findMember(tokens[1], memberList);
+        double swimtime = Double.parseDouble(tokens[2]);
 
-        Member member = findMember(memberName, memberList);
-
-        SwimDisciplines dis = switch(tokens[1]) {
+        SwimDisciplines discipline = switch(tokens[3]) {
             case "Backcrawl" -> SwimDisciplines.Backcrawl;
             case "Crawl" -> SwimDisciplines.Crawl;
             case "Breaststroke" -> SwimDisciplines.Breaststroke;
             case "Butterfly" -> SwimDisciplines.Butterfly;
             default -> throw new IllegalArgumentException(
-                    "Unknown membership: " + tokens[1]);};
+                    "Unknown membership: " + tokens[3]);};
 
-
-        double swimtime = Double.parseDouble(tokens[3]);
         boolean isTournament = Boolean.parseBoolean(tokens[4]);
         LocalDate date = LocalDate.parse(tokens[5]);
 
-        return new Result(event, member, swimtime, dis, isTournament, date);
+        return new Result(event, member, swimtime, discipline, isTournament, date);
     }
 
     public String resultToCsv(Result result) {
