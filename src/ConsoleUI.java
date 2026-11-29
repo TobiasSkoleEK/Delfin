@@ -106,7 +106,11 @@ public class ConsoleUI {
         try {
             String input = IO.readln("Membership (Passive - Exercise - Tournament): ");
             if (!input.isEmpty()) {
-                membership = Membership.valueOf(input);
+                for (Membership m : Membership.values()) {
+                    if (m.name().equalsIgnoreCase(input)) {
+                        membership = m;
+                    };
+                }
             }
         } catch (IllegalArgumentException e) {
             IO.println("Invalid membership type.");
