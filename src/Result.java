@@ -2,10 +2,10 @@ import java.time.LocalDate;
 
 public class Result {
 
-    final private Member swimmer;
-    final private SwimDisciplines discipline;
     final private String event;
+    final private Member swimmer;
     final private double swimTimeInSeconds;
+    final private SwimDisciplines discipline;
     final private boolean isTournament;
     final private LocalDate date;
 
@@ -22,8 +22,6 @@ public class Result {
         this.discipline = discipline;
         this.isTournament = isTournament;
         this.date = date;
-
-
     }
 
     // Getters
