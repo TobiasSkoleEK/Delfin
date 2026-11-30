@@ -96,7 +96,9 @@ public class ConsoleUI {
 
         // Birthdate
         try {
-            birth = LocalDate.parse(IO.readln("Birthdate: "));
+            String input = IO.readln("Birthdate: ").trim();
+            input = input.replaceAll("\\D+", "-");  // \d = digit, \D non-digit
+            birth = LocalDate.parse(input);
         } catch (DateTimeParseException e) {
             IO.println("Invalid date — Use format yyyy-mm-dd");
             return;
