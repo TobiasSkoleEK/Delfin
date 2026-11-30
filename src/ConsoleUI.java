@@ -248,19 +248,22 @@ public class ConsoleUI {
         IO.println("///Competition///");
         IO.println("1. Competitive Teams");
         IO.println("2. View Training Results");
-        IO.println("3. Events ");
+        IO.println("3. View tournaments");
         String input = IO.readln("Input: ");
         switch (input) {
-            case "1" -> competetiveTeamsMenu();
-         //   case "2" -> displayTrainingResults();
-         //   case "3" -> displayEvents();
+            case "1" -> displayCompetitiveTeams();
+            case "2" -> displayTrainingResults();
+            case "3" -> viewTournaments();
             default -> IO.println("Invalid Command");
             }
         }
 
-    private void competetiveTeamsMenu() {
+    private void displayCompetitiveTeams() {
         IO.println("/// Team Management ///");
         IO.println("1. Move Member to a Team");
+        IO.println("2. View members");
+        IO.println("3. View teams");
+        IO.println("4. View training results");
         IO.println("0. Go back");
         // Du behøver ikke at bruge IF sætninger her, da det er en menu, istedet for IF kan vi lave en nu menu.
         String input = IO.readln("Input: ");    // denne line læser et input og opretter en variable der hedder input
@@ -270,34 +273,60 @@ public class ConsoleUI {
             case "1" -> moveMember();
             case "2" -> viewMembers();
             case "3" -> viewTeams();
-            case "b" -> displayCompetition();
+            case "4" -> viewResults();
+            case "0" -> displayCompetition(); // Back
             default -> {
                 IO.println("Invalid command");
-                competetiveTeamsMenu();
+                displayCompetitiveTeams();
             }
 
 
         }
     }
 
-//        if (input().equals("1")) {
-//            try {
-//                IO.println("Enter member name: ");
-//                String name = input();
-//
-//                IO.println("Select team that suits: ");
-//                IO.println("0: Unassigned | 1: Junior Crawl | 2: Junior Backcrawl | 3: Junior Butterfly | 4: Junior BreastStroke\n 5: Senior Crawl | 6: Senior Backcrawl | 7: Senior Butterfly | Senior Breaststroke ");
-//
-//                int teamID = Integer.parseInt(input());
-//                Team chosenTeam = delfin.findTeam(teamID);
-//
-//                delfin.moveTeamMember(memberID, chosenTeam);
-//                IO.println("Member is moved succesfully");
-//
-//            }   catch (Exception e) {
-//                IO.println("Error");
-//            }
-//        }
+    private void displayTrainingResults() {
+        IO.println("/// View training results///");
+        IO.println("1. View training results");
+        IO.println("2. View swimdisciplines");
+        IO.println("0.Go back");
+        String input = IO.readln("input: ");
+        int teamID = 0;
+        switch (input) {
+            case "1" -> viewResults();
+            //case "2" -> pickSwinDisciplines();
+            case "0" -> displayCompetition(); // Back
+        }
+
+    }
+
+    private void viewResults() {
+        List<Result> results = delfin.getResultList();
+
+        if (results.isEmpty()) {
+            IO.println("No current members");
+            return;
+        }
+
+        IO.println("//Member List//");
+        for (Result result : results) {
+            IO.println(result);
+        }
+    }
+
+
+    private void viewTournaments() {
+        List<Tournament> tournaments = delfin.getTournamentList();
+
+        if (tournaments.isEmpty()) {
+            IO.println("No current tournament");
+            return;
+        }
+
+        IO.println("//Tournament List//");
+        for (Tournament tournament : tournaments) {
+            IO.println(tournament);
+        }
+    }
 
 
     private void moveMember(){
@@ -326,7 +355,7 @@ public class ConsoleUI {
                 }
                 viewTeams();
             }
-            case "n" -> competetiveTeamsMenu();
+            case "n" -> displayCompetitiveTeams();
 
         }
     }
