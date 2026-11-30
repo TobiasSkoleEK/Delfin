@@ -7,19 +7,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FileReader {
-    private Path path;
-    private CSVMapper mapper;
-    private List<Member> memberList;
+    private final CSVMapper mapper;
+    private final Path memberPath;
+    private final Path resultPath;
 
-    public FileReader(Path path, CSVMapper mapper, List<Member> memberList) {
-        this.path = path;
+    public FileReader(Path dataDir, CSVMapper mapper) {
+        this.memberPath = dataDir.resolve("members.csv");
+        this.resultPath = dataDir.resolve("results.csv");
         this.mapper = mapper;
-        this.memberList = memberList;
     }
 
-    // Member save and load
+    // Members
     public void saveMembers(List<Member> memberList) throws IOException {
-        try (BufferedWriter bufferedWriter = Files.newBufferedWriter(path)) {
+        try (BufferedWriter bufferedWriter = Files.newBufferedWriter(memberPath)) {
             for (Member member : memberList) {
                 String line = mapper.memberToCsv(member);
                 bufferedWriter.write(line);
@@ -29,11 +29,13 @@ public class FileReader {
     }
 
     public List<Member> loadMembers() throws IOException {
-        try (BufferedReader bufferedReader = Files.newBufferedReader(path)) {
-            List<Member> members = new ArrayList<>();
+        List<Member> members = new ArrayList<>();
+        if (!Files.exists(memberPath)) {
+            return members;
+        }
+        try (BufferedReader bufferedReader = Files.newBufferedReader(memberPath)) {
             String line;
             while ((line = bufferedReader.readLine()) != null) {
-
                 members.add(mapper.csvToMember(line));
             }
             return members;
@@ -42,7 +44,7 @@ public class FileReader {
 
     // Results
     public void saveResults(List<Result> resultList) throws IOException {
-        try (BufferedWriter bufferedWriter = Files.newBufferedWriter(path)) {
+        try (BufferedWriter bufferedWriter = Files.newBufferedWriter(resultPath)) {
             for (Result result : resultList) {
                 String line = mapper.resultToCsv(result);
                 bufferedWriter.write(line);
@@ -51,21 +53,18 @@ public class FileReader {
         }
     }
 
-    public List<Result> loadResults() throws IOException {
-        try (BufferedReader bufferedReader = Files.newBufferedReader(path)) {
-            List<Result> results = new ArrayList<>();
+    public List<Result> loadResults(List<Member> memberList) throws IOException {
+        List<Result> results = new ArrayList<>();
+        if (!Files.exists(resultPath)) {
+            return results;
+        }
+        try (BufferedReader bufferedReader = Files.newBufferedReader(resultPath)) {
             String line;
             while ((line = bufferedReader.readLine()) != null) {
-
                 results.add(mapper.csvToResult(line, memberList));
             }
             return results;
         }
     }
-
-
-
-
-
 
 }
