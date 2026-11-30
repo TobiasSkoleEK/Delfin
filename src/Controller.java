@@ -22,6 +22,10 @@ public class Controller {
         staffList.add(staff);
     }
 
+    void addResult (Result result) {
+        resultList.add(result);
+    }
+
     // Removers
     void removeMember(Member member) {
         memberList.remove(member);

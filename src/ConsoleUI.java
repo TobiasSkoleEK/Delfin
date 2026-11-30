@@ -1,5 +1,3 @@
-import jdk.jfr.Event;
-
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
@@ -227,19 +225,22 @@ public class ConsoleUI {
         IO.println("///Competition///");
         IO.println("1. Competitive Teams");
         IO.println("2. View Training Results");
-        IO.println("3. Events ");
+        IO.println("3. View tournaments");
         String input = IO.readln("Input: ");
         switch (input) {
-            case "1" -> competetiveTeamsMenu();
-         //   case "2" -> displayTrainingResults();
-         //   case "3" -> displayEvents();
+            case "1" -> displayCompetitiveTeams();
+            case "2" -> displayTrainingResults();
+            case "3" -> viewTournaments();
             default -> IO.println("Invalid Command");
             }
         }
 
-    private void competetiveTeamsMenu() {
+    private void displayCompetitiveTeams() {
         IO.println("/// Team Management ///");
         IO.println("1. Move Member to a Team");
+        IO.println("2. View members");
+        IO.println("3. View teams");
+        IO.println("4. View training results");
         IO.println("0. Go back");
         // Du behøver ikke at bruge IF sætninger her, da det er en menu, istedet for IF kan vi lave en nu menu.
         String input = IO.readln("Input: ");    // denne line læser et input og opretter en variable der hedder input
@@ -250,29 +251,30 @@ public class ConsoleUI {
             case "2" -> viewMembers();
             case "3" -> viewTeams();
             case "4" -> viewResults();
-            case "5" -> viewTournaments();
-            case "0" -> displayCompetition();
+            case "0" -> displayCompetition(); // Back
             default -> {
                 IO.println("Invalid command");
-                competetiveTeamsMenu();
+                displayCompetitiveTeams();
             }
 
 
         }
     }
 
-//    private void displayTrainingResults() {
-//        IO.println("/// View Training results///");
-//        IO.println("1. View Results");
-//        IO.println("0.Go back");
-//        String input = IO.readln("input: ");
-//        int teamID = 0;
-//        switch (input) {
-//            case "1" -> viewResults();
-//            //  case "2" -> pickSwinDisciplines();
-//        }
-//
-//    }
+    private void displayTrainingResults() {
+        IO.println("/// View training results///");
+        IO.println("1. View training results");
+        IO.println("2. View swimdisciplines");
+        IO.println("0.Go back");
+        String input = IO.readln("input: ");
+        int teamID = 0;
+        switch (input) {
+            case "1" -> viewResults();
+            //case "2" -> pickSwinDisciplines();
+            case "0" -> displayCompetition(); // Back
+        }
+
+    }
 
     private void viewResults() {
         List<Result> results = delfin.getResultList();
@@ -288,12 +290,6 @@ public class ConsoleUI {
         }
     }
 
-//    private void displayEvents() {
-//        IO.println("/// Events ///");
-//        IO.println("1. View events");
-//        IO.println("Go Back");
-//
-//    }
 
     private void viewTournaments() {
         List<Tournament> tournaments = delfin.getTournamentList();
@@ -336,7 +332,7 @@ public class ConsoleUI {
                 }
                 viewTeams();
             }
-            case "n" -> competetiveTeamsMenu();
+            case "n" -> displayCompetitiveTeams();
 
         }
     }
