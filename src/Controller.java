@@ -12,6 +12,16 @@ public class Controller {
     List<Result> resultList = new ArrayList<Result>();
     List<Tournament> tournamentList = new ArrayList<Tournament>();
 
+    // --- Login ---
+    public Staff findStaffByName(String name) {
+        for (Staff staff : staffList) {
+            if (staff.getName().equalsIgnoreCase(name)) {
+                return staff;
+            }
+        }
+        return null;
+    }
+
     // --- Admin ---
     // Adders
     void addMember(Member member) {

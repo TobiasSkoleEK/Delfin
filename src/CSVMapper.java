@@ -26,7 +26,7 @@ public class CSVMapper {
     public String memberToCsv(Member member) {
         return member.getName()
                 + delimiter + member.getID()
-                + delimiter + member.getAge()
+                + delimiter + member.getBirthDate()
                 + delimiter + member.getMembership();
     }
 

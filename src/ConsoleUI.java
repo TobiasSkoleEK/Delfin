@@ -15,22 +15,39 @@ public class ConsoleUI {
 
     public void run() {
         while (isRunning) {
-            //String username = menuLogin();
-            displayMain();
+            Staff staff = menuLogin();
+            if (staff == null) {
+                continue;
+            }
+            switch (staff.getPrivilegeLevel()) {
+                case Administrator -> displayMain();
+                case Cashier -> displayFinance();
+                case Trainer -> displayCompetition();
+                default -> IO.println("Error");
             }
 
         }
+    }
 
     // Menu Methods //
 
-    private String menuLogin() {
+    private Staff menuLogin() {
         IO.println("///Login///");
-        IO.println("Input: username password");
-        String username = IO.readln(": ");
-        IO.println("Login successful \n " +
-                "Welcome " + username);
-        return username;
+        String username = IO.readln("Input username: ");
+        Staff staff = delfin.findStaffByName(username);
+        if (staff == null) {
+            IO.println("No staff-member with name " + username + " found.\n");
+            return null;
+        }
 
+        String password = IO.readln("Input password: ");
+        if (!staff.getPassword().equals(password)) {
+            IO.println("Incorrect password.\n");
+            return null;
+        }
+
+        IO.println("Login successful \n" + "Welcome " + staff.getName() + "\n");
+        return staff;
     }
 
     // Main Menu
@@ -96,7 +113,9 @@ public class ConsoleUI {
 
         // Birthdate
         try {
-            birth = LocalDate.parse(IO.readln("Birthdate: "));
+            String input = IO.readln("Birthdate: ").trim();
+            input = input.replaceAll("\\D+", "-");  // \d = digit, \D non-digit
+            birth = LocalDate.parse(input);
         } catch (DateTimeParseException e) {
             IO.println("Invalid date — Use format yyyy-mm-dd");
             return;
@@ -106,7 +125,11 @@ public class ConsoleUI {
         try {
             String input = IO.readln("Membership (Passive - Exercise - Tournament): ");
             if (!input.isEmpty()) {
-                membership = Membership.valueOf(input);
+                for (Membership m : Membership.values()) {
+                    if (m.name().equalsIgnoreCase(input)) {
+                        membership = m;
+                    };
+                }
             }
         } catch (IllegalArgumentException e) {
             IO.println("Invalid membership type.");
