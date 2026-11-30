@@ -5,12 +5,12 @@ public class Team {
     int id;
     List<Member> memberList;
     List<Staff> staffList; // Has a staffList because you can have 1 or more coaches on a team
-//    List<Result> resultList; // removable
+    List<Result> resultList; // removable
     public Team(int id) {
         this.id = id;
         this.memberList = new ArrayList<>();
         this.staffList = new ArrayList<>();
-//        this.resultList = new ArrayList<>();
+        this.resultList = new ArrayList<>();
     }
 
     //Adders
@@ -61,8 +61,8 @@ public class Team {
         return staffList;
     }
 
-//    public List<Result> getResultList() {
-//        return resultList;
-//    }
+    public List<Result> getResultList() {
+        return resultList;
+    }
 
 }

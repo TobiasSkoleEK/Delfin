@@ -1,6 +1,7 @@
+import jdk.jfr.Event;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class Controller {
@@ -8,6 +9,8 @@ public class Controller {
     List<Staff> staffList = new ArrayList<Staff>();
     List<MemberShipFee> duesList = new ArrayList<MemberShipFee>();
     List<Team> teamList = new ArrayList<Team>();
+    List<Result> resultList = new ArrayList<Result>();
+    List<Tournament> tournamentList = new ArrayList<Tournament>();
 
     // --- Admin ---
     // Adders
@@ -156,7 +159,17 @@ public class Controller {
     // Getters
     public List<Team> getTeamList() {
         return teamList;
+
     }
+
+    public List<Result> getResultList() {
+        return resultList;
+    }
+
+    public List<Tournament> getTournamentList() {
+        return tournamentList;
+    }
+
 
     // Finders
     public Team findTeam(int id) {

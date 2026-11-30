@@ -1,3 +1,5 @@
+import jdk.jfr.Event;
+
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
@@ -247,7 +249,9 @@ public class ConsoleUI {
             case "1" -> moveMember();
             case "2" -> viewMembers();
             case "3" -> viewTeams();
-            case "b" -> displayCompetition();
+            case "4" -> viewResults();
+            case "5" -> viewTournaments();
+            case "0" -> displayCompetition();
             default -> {
                 IO.println("Invalid command");
                 competetiveTeamsMenu();
@@ -257,24 +261,53 @@ public class ConsoleUI {
         }
     }
 
-//        if (input().equals("1")) {
-//            try {
-//                IO.println("Enter member name: ");
-//                String name = input();
-//
-//                IO.println("Select team that suits: ");
-//                IO.println("0: Unassigned | 1: Junior Crawl | 2: Junior Backcrawl | 3: Junior Butterfly | 4: Junior BreastStroke\n 5: Senior Crawl | 6: Senior Backcrawl | 7: Senior Butterfly | Senior Breaststroke ");
-//
-//                int teamID = Integer.parseInt(input());
-//                Team chosenTeam = delfin.findTeam(teamID);
-//
-//                delfin.moveTeamMember(memberID, chosenTeam);
-//                IO.println("Member is moved succesfully");
-//
-//            }   catch (Exception e) {
-//                IO.println("Error");
-//            }
+//    private void displayTrainingResults() {
+//        IO.println("/// View Training results///");
+//        IO.println("1. View Results");
+//        IO.println("0.Go back");
+//        String input = IO.readln("input: ");
+//        int teamID = 0;
+//        switch (input) {
+//            case "1" -> viewResults();
+//            //  case "2" -> pickSwinDisciplines();
 //        }
+//
+//    }
+
+    private void viewResults() {
+        List<Result> results = delfin.getResultList();
+
+        if (results.isEmpty()) {
+            IO.println("No current members");
+            return;
+        }
+
+        IO.println("//Member List//");
+        for (Result result : results) {
+            IO.println(result);
+        }
+    }
+
+//    private void displayEvents() {
+//        IO.println("/// Events ///");
+//        IO.println("1. View events");
+//        IO.println("Go Back");
+//
+//    }
+
+    private void viewTournaments() {
+        List<Tournament> tournaments = delfin.getTournamentList();
+
+        if (tournaments.isEmpty()) {
+            IO.println("No current tournament");
+            return;
+        }
+
+        IO.println("//Tournament List//");
+        for (Tournament tournament : tournaments) {
+            IO.println(tournament);
+        }
+    }
 
 
     private void moveMember(){
