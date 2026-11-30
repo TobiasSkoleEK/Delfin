@@ -15,22 +15,39 @@ public class ConsoleUI {
 
     public void run() {
         while (isRunning) {
-            //String username = menuLogin();
-            displayMain();
+            Staff staff = menuLogin();
+            if (staff == null) {
+                continue;
+            }
+            switch (staff.getPrivilegeLevel()) {
+                case Administrator -> displayMain();
+                case Cashier -> displayFinance();
+                case Trainer -> displayCompetition();
+                default -> IO.println("Error");
             }
 
         }
+    }
 
     // Menu Methods //
 
-    private String menuLogin() {
+    private Staff menuLogin() {
         IO.println("///Login///");
-        IO.println("Input: username password");
-        String username = IO.readln(": ");
-        IO.println("Login successful \n " +
-                "Welcome " + username);
-        return username;
+        String username = IO.readln("Input username: ");
+        Staff staff = delfin.findStaffByName(username);
+        if (staff == null) {
+            IO.println("No staff-member with name " + username + " found.\n");
+            return null;
+        }
 
+        String password = IO.readln("Input password: ");
+        if (!staff.getPassword().equals(password)) {
+            IO.println("Incorrect password.\n");
+            return null;
+        }
+
+        IO.println("Login successful \n" + "Welcome " + staff.getName() + "\n");
+        return staff;
     }
 
     // Main Menu

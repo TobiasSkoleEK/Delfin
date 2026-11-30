@@ -17,6 +17,10 @@ void main() {
     delfin.addMember(member2);
     delfin.addMember(member3);
 
+    delfin.addStaff(admin);
+    delfin.addStaff(cashier);
+    delfin.addStaff(coach);
+
     delfin.createMemberDues();
     // Quick test data for finance
     MemberShipFee fee = delfin.getDuesList().get(0);
@@ -27,5 +31,6 @@ void main() {
 
     // Program Start
 
+    IO.println();
     UI.run();
 }
