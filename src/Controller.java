@@ -9,6 +9,16 @@ public class Controller {
     List<MemberShipFee> duesList = new ArrayList<MemberShipFee>();
     List<Team> teamList = new ArrayList<Team>();
 
+    // --- Login ---
+    public Staff findStaffByName(String name) {
+        for (Staff staff : staffList) {
+            if (staff.getName().equalsIgnoreCase(name)) {
+                return staff;
+            }
+        }
+        return null;
+    }
+
     // --- Admin ---
     // Adders
     void addMember(Member member) {
