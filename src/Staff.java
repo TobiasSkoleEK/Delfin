@@ -1,8 +1,8 @@
 public class Staff {
     private final String name;
     private final int id;
-    private final PrivilegeLevel privilegeLevel;
     private final String password;
+    private final PrivilegeLevel privilegeLevel;
 
     public Staff(String name, int id, String password, PrivilegeLevel access) {
         this.name = name;
