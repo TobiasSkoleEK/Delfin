@@ -330,6 +330,7 @@ public class ConsoleUI {
         }
 
         else {
+            delfin.sortResultsByTime(); // Ensures the result list is sorted by time so we can take the Top5
             IO.println("//Top Club Results//");
             IO.println("Position 1. " + delfin.getResult(0));
             IO.println("Position 2. " + delfin.getResult(1));
