@@ -7,6 +7,8 @@ void main() {
     Controller delfin = new Controller();
     ConsoleUI UI = new ConsoleUI(delfin);
 
+    delfin.addStaff(admin);
+
     // Quick Test Data
 
     Member member1 = new Member("Anders Andersen", 1,LocalDate.now().minusYears(16), Membership.Exercise);
