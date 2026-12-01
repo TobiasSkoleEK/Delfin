@@ -158,16 +158,26 @@ public class Controller {
     // --- Trainer ---
 
     Team unassigned = new Team(0);
-    Team JuniorCrawl = new Team(1);
-    Team JuniorBackcrawl = new Team(2);
-    Team JuniorButterfly = new Team(3);
-    Team JuniorBreaststroke = new Team(4);
-    Team SeniorCrawl = new Team(5);
-    Team SeniorBackcrawl = new Team(6);
-    Team SeniorButterfly = new Team(7);
-    Team SeniorBreaststroke = new Team(8);
+    Team juniorCrawl = new Team(1);
+    Team juniorBackcrawl = new Team(2);
+    Team juniorButterfly = new Team(3);
+    Team juniorBreaststroke = new Team(4);
+    Team seniorCrawl = new Team(5);
+    Team seniorBackcrawl = new Team(6);
+    Team seniorButterfly = new Team(7);
+    Team seniorBreaststroke = new Team(8);
 
-
+    public void addTeams(){
+        teamList.add(unassigned);
+        teamList.add(juniorCrawl);
+        teamList.add(juniorBackcrawl);
+        teamList.add(juniorButterfly);
+        teamList.add(juniorBreaststroke);
+        teamList.add(seniorCrawl);
+        teamList.add(seniorBackcrawl);
+        teamList.add(seniorButterfly);
+        teamList.add(seniorBreaststroke);
+    }
 
     // Adders
     public void addTeamMember(Team team, Member member) {
