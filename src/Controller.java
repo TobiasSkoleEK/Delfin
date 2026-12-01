@@ -221,6 +221,6 @@ public class Controller {
     }
 
     public void sortResultsByTime(){
-        sortResults.sortby("time");
+        sortResultsByTime.compare(resultList);
     }
 }
