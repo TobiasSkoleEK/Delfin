@@ -254,7 +254,10 @@ public class ConsoleUI {
             case "1" -> displayCompetitiveTeams();
             case "2" -> displayTrainingResults();
             case "3" -> viewTournaments();
-            default -> IO.println("Invalid Command");
+            default -> {
+                IO.println("Invalid Command");
+                displayCompetition();
+            }
             }
         }
 
@@ -286,14 +289,14 @@ public class ConsoleUI {
 
     private void displayTrainingResults() {
         IO.println("/// View training results///");
-        IO.println("1. View training results");
-        IO.println("2. View swimdisciplines");
+        IO.println("1. View all training results");
+        IO.println("2. View Top 5 results");
         IO.println("0.Go back");
         String input = IO.readln("input: ");
         int teamID = 0;
         switch (input) {
             case "1" -> viewResults();
-            //case "2" -> pickSwinDisciplines();
+            case "2" -> viewTopResults();
             case "0" -> displayCompetition(); // Back
         }
 
@@ -303,13 +306,32 @@ public class ConsoleUI {
         List<Result> results = delfin.getResultList();
 
         if (results.isEmpty()) {
-            IO.println("No current members");
-            return;
+            IO.println("No results on record");
+            displayCompetition();
         }
 
         IO.println("//Member List//");
         for (Result result : results) {
             IO.println(result);
+        }
+    }
+
+    private void viewTopResults() {
+        List<Result> results = delfin.getResultList();
+
+        if (results.isEmpty()) {
+            IO.println("No results on record");
+            displayCompetition();
+        }
+
+        else {
+            IO.println("//Top Club Results//");
+            IO.println("Position 1. " + delfin.getResult(0));
+            IO.println("Position 2. " + delfin.getResult(1));
+            IO.println("Position 3. " + delfin.getResult(2));
+            IO.println("Position 4. " + delfin.getResult(3));
+            IO.println("Position 5. " + delfin.getResult(4));
+            displayTrainingResults();
         }
     }
 

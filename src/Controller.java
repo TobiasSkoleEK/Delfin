@@ -11,6 +11,7 @@ public class Controller {
     List<Team> teamList = new ArrayList<Team>();
     List<Result> resultList = new ArrayList<Result>();
     List<Tournament> tournamentList = new ArrayList<Tournament>();
+    sortingSystem sortResults = new sortingSystem("time");
 
     // --- Login ---
     public Staff findStaffByName(String name) {
@@ -155,6 +156,7 @@ public class Controller {
     }
 
     // --- Trainer ---
+
     Team unassigned = new Team(0);
     Team JuniorCrawl = new Team(1);
     Team JuniorBackcrawl = new Team(2);
@@ -164,6 +166,8 @@ public class Controller {
     Team SeniorBackcrawl = new Team(6);
     Team SeniorButterfly = new Team(7);
     Team SeniorBreaststroke = new Team(8);
+
+
 
     // Adders
     public void addTeamMember(Team team, Member member) {
@@ -182,6 +186,10 @@ public class Controller {
 
     public List<Tournament> getTournamentList() {
         return tournamentList;
+    }
+
+    public Result getResult(int input){
+        return resultList.get(input);
     }
 
 
@@ -210,5 +218,9 @@ public class Controller {
         Team originTeam = findTeam(memberToMove.getID());
         destinationTeam.addMember(memberToMove);
         originTeam.removeMember(memberToMove);
+    }
+
+    public void sortResultsByTime(){
+        sortResults.sortby("time");
     }
 }
