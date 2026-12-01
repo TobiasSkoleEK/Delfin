@@ -187,6 +187,10 @@ public class Controller {
         return tournamentList;
     }
 
+    public Result getResult(int input){
+        return resultList.get(input);
+    }
+
 
     // Finders
     public Team findTeam(int id) {

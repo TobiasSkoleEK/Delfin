@@ -326,11 +326,11 @@ public class ConsoleUI {
 
         else {
             IO.println("//Top Club Results//");
-            IO.println("Position 1. " + delfin.resultList.get(0));
-            IO.println("Position 2. " + delfin.resultList.get(1));
-            IO.println("Position 3. " + delfin.resultList.get(2));
-            IO.println("Position 4. " + delfin.resultList.get(3));
-            IO.println("Position 5. " + delfin.resultList.get(4));
+            IO.println("Position 1. " + delfin.getResult(0));
+            IO.println("Position 2. " + delfin.getResult(1));
+            IO.println("Position 3. " + delfin.getResult(2));
+            IO.println("Position 4. " + delfin.getResult(3));
+            IO.println("Position 5. " + delfin.getResult(4));
             displayTrainingResults();
         }
     }
