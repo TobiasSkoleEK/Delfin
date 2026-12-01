@@ -19,13 +19,15 @@ public class ConsoleUI {
             if (staff == null) {
                 continue;
             }
-            switch (staff.getPrivilegeLevel()) {
-                case Administrator -> displayMain();
-                case Cashier -> displayFinance();
-                case Trainer -> displayCompetition();
-                default -> IO.println("Error");
+            boolean loggedIn = true;
+            while (loggedIn) {
+                switch (staff.getPrivilegeLevel()) {
+                    case Administrator -> displayMain();
+                    case Cashier -> displayFinance();
+                    case Trainer -> displayCompetition();
+                    default -> IO.println("Error");
+                }
             }
-
         }
     }
 
@@ -33,7 +35,7 @@ public class ConsoleUI {
 
     private Staff menuLogin() {
         IO.println("///Login///");
-        String username = IO.readln("Input username: ");
+        String username = IO.readln("Input username: ").trim();
         Staff staff = delfin.findStaffByName(username);
         if (staff == null) {
             IO.println("No staff-member with name " + username + " found.\n");
