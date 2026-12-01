@@ -11,6 +11,7 @@ public class Controller {
     List<Team> teamList = new ArrayList<Team>();
     List<Result> resultList = new ArrayList<Result>();
     List<Tournament> tournamentList = new ArrayList<Tournament>();
+    sortingSystem sortResults = new sortingSystem("time");
 
     // --- Login ---
     public Staff findStaffByName(String name) {
@@ -217,5 +218,9 @@ public class Controller {
         Team originTeam = findTeam(memberToMove.getID());
         destinationTeam.addMember(memberToMove);
         originTeam.removeMember(memberToMove);
+    }
+
+    public void sortResultsByTime(){
+        sortResults.sortby("time");
     }
 }
