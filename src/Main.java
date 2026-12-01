@@ -3,8 +3,6 @@ void main() {
     Controller delfin = new Controller();
     ConsoleUI UI = new ConsoleUI(delfin);
 
-    delfin.addStaff(admin);
-
     // Quick Test Data
     Staff admin   = new Staff("Paul",  1, "password", PrivilegeLevel.Administrator);
     Staff cashier = new Staff("Peter", 2, "password", PrivilegeLevel.Cashier);
