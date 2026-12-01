@@ -11,7 +11,7 @@ public class Controller {
     List<Team> teamList = new ArrayList<Team>();
     List<Result> resultList = new ArrayList<Result>();
     List<Tournament> tournamentList = new ArrayList<Tournament>();
-    sortingSystem sortResults = new sortingSystem("time");
+    resultTimeComparator sortResultsByTime = new resultTimeComparator();
 
     // --- Login ---
     public Staff findStaffByName(String name) {
