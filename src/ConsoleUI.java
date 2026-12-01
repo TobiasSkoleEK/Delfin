@@ -14,6 +14,7 @@ public class ConsoleUI {
     boolean isRunning = true;
 
     public void run() {
+        delfin.addTeams(); // Adds all teams to teamlist so they are ready for use.
         while (isRunning) {
             Staff staff = menuLogin();
             if (staff == null) {
