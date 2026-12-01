@@ -14,6 +14,7 @@ public class ConsoleUI {
     boolean isRunning = true;
 
     public void run() {
+        delfin.addTeams(); // Adds all teams to teamlist so they are ready for use.
         while (isRunning) {
             Staff staff = menuLogin();
             if (staff == null) {
@@ -324,7 +325,13 @@ public class ConsoleUI {
             displayCompetition();
         }
 
+        else if (results.size() < 5){
+            IO.println("There must be at least 5 results registered to display Top5 Results");
+            displayCompetition();
+        }
+
         else {
+            delfin.sortResultsByTime(); // Ensures the result list is sorted by time so we can take the Top5
             IO.println("//Top Club Results//");
             IO.println("Position 1. " + delfin.getResult(0));
             IO.println("Position 2. " + delfin.getResult(1));
