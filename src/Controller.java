@@ -1,5 +1,3 @@
-import jdk.jfr.Event;
-
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,7 +9,11 @@ public class Controller {
     List<Team> teamList = new ArrayList<Team>();
     List<Result> resultList = new ArrayList<Result>();
     List<Tournament> tournamentList = new ArrayList<Tournament>();
-    sortingSystem sortResults = new sortingSystem("time");
+    MemberNameComparator memberNameComparator = new MemberNameComparator();
+    ResultDateComparator resultDateComparator = new ResultDateComparator();
+    ResultTimeComparator resultTimeComparator = new ResultTimeComparator();
+    DisciplineComparator disciplineComparator = new DisciplineComparator();
+    EventComparator eventComparator = new EventComparator();
 
     // --- Login ---
     public Staff findStaffByName(String name) {
@@ -220,7 +222,28 @@ public class Controller {
         originTeam.removeMember(memberToMove);
     }
 
-    public void sortResultsByTime(){
-        sortResults.sortby("time");
+    //Sorting methods
+
+
+    public DisciplineComparator getDisciplineComparator() {
+        return disciplineComparator;
     }
+
+    public MemberNameComparator getMemberNameComparator() {
+        return memberNameComparator;
+    }
+
+    public ResultTimeComparator getResultTimeComparator() {
+        return resultTimeComparator;
+    }
+
+    public EventComparator getEventComparator() {
+        return eventComparator;
+    }
+
+    public ResultDateComparator getResultDateComparator() {
+        return resultDateComparator;
+    }
+
+
 }

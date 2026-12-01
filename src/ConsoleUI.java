@@ -318,6 +318,7 @@ public class ConsoleUI {
 
     private void viewTopResults() {
         List<Result> results = delfin.getResultList();
+        results.sort(delfin.resultTimeComparator);
 
         if (results.isEmpty()) {
             IO.println("No results on record");
@@ -325,15 +326,22 @@ public class ConsoleUI {
         }
 
         else {
-            IO.println("//Top Club Results//");
-            IO.println("Position 1. " + delfin.getResult(0));
-            IO.println("Position 2. " + delfin.getResult(1));
-            IO.println("Position 3. " + delfin.getResult(2));
-            IO.println("Position 4. " + delfin.getResult(3));
-            IO.println("Position 5. " + delfin.getResult(4));
-            displayTrainingResults();
+            try {
+                for (int i = 0; i < 5; i++) {
+                    IO.println("Position " + (i + 1) + ". " + results.get(i));
+                }
+            }catch(Exception e){
+                IO.println("There is less than 5 training results");
+            }
+            }
+//            IO.println("//Top Club Results//");
+//            IO.println("Position 1. " + delfin.getResultTimeComparator());
+//            IO.println("Position 2. " + delfin.getResultTimeComparator());
+//            IO.println("Position 3. " + delfin.getResultTimeComparator());
+//            IO.println("Position 4. " + delfin.getResult(3));
+//            IO.println("Position 5. " + delfin.getResult(4));
+//            displayTrainingResults();
         }
-    }
 
 
     private void viewTournaments() {

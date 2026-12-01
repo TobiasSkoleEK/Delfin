@@ -1,6 +1,6 @@
 import java.util.Comparator;
 
-public class resultTimeComparator implements Comparator<Result> {
+public class ResultTimeComparator implements Comparator<Result> {
 
     @Override
     public int compare(Result result1, Result result2) {

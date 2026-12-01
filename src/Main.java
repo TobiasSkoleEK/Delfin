@@ -3,7 +3,7 @@ void main() {
     Controller delfin = new Controller();
     ConsoleUI UI = new ConsoleUI(delfin);
 
-    delfin.addStaff(admin);
+
 
     // Quick Test Data
     Staff admin   = new Staff("Paul",  1, "password", PrivilegeLevel.Administrator);
@@ -22,9 +22,9 @@ void main() {
     delfin.addMember(member2);
     delfin.addMember(member3);
 
-    Result result1 = new Result("Crawl",     member1, 100, SwimDisciplines.Crawl,     true, LocalDate.of(2021,10,10));
-    Result result2 = new Result("Backcrawl", member1, 120, SwimDisciplines.Backcrawl, true, LocalDate.of(2022,11,11));
-    Result result3 = new Result("Butterfly", member2, 130, SwimDisciplines.Butterfly, true, LocalDate.of(2024,12,12));
+    Result result1 = new Result("Crawl",     member1, 130, SwimDisciplines.Crawl,     true, LocalDate.of(2021,10,10));
+    Result result2 = new Result("Backcrawl", member1, 110, SwimDisciplines.Backcrawl, true, LocalDate.of(2022,11,11));
+    Result result3 = new Result("Butterfly", member2, 120, SwimDisciplines.Butterfly, true, LocalDate.of(2024,12,12));
 
     delfin.addResult(result1);
     delfin.addResult(result2);
