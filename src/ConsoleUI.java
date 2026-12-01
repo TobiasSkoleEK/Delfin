@@ -324,6 +324,11 @@ public class ConsoleUI {
             displayCompetition();
         }
 
+        else if (results.size() < 5){
+            IO.println("There must be at least 5 results registered to display Top5 Results");
+            displayCompetition();
+        }
+
         else {
             IO.println("//Top Club Results//");
             IO.println("Position 1. " + delfin.getResult(0));
