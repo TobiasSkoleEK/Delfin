@@ -254,7 +254,10 @@ public class ConsoleUI {
             case "1" -> displayCompetitiveTeams();
             case "2" -> displayTrainingResults();
             case "3" -> viewTournaments();
-            default -> IO.println("Invalid Command");
+            default -> {
+                IO.println("Invalid Command");
+                displayCompetition();
+            }
             }
         }
 

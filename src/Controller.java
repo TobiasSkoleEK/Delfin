@@ -155,6 +155,7 @@ public class Controller {
     }
 
     // --- Trainer ---
+
     Team unassigned = new Team(0);
     Team JuniorCrawl = new Team(1);
     Team JuniorBackcrawl = new Team(2);
@@ -164,6 +165,8 @@ public class Controller {
     Team SeniorBackcrawl = new Team(6);
     Team SeniorButterfly = new Team(7);
     Team SeniorBreaststroke = new Team(8);
+
+
 
     // Adders
     public void addTeamMember(Team team, Member member) {
