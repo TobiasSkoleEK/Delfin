@@ -84,8 +84,8 @@ public class FileReaderTest {
     void testSaveResults() throws IOException {
         //Arrange
         Member member = new Member("Test Testensen", 1, LocalDate.of(2007, 7, 7), Membership.Passive);
-        List<Member> members = new ArrayList<>();
-        members.add(member);
+        //List<Member> members = new ArrayList<>(); // there might be some unnecessary code, ask the teacher.
+        //members.add(member);
         FileReader fileReader = new FileReader(tempDir, new CSVMapper());
         List<Result> results = new ArrayList<>();
         results.add(new Result(
