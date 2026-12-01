@@ -15,9 +15,9 @@ public class MemberShipFee {
 
     public MemberShipFee(Member member, boolean paid, int dueDateDays) {
         this.age = member.getAge();
-        this.membership = member.getMembership();
         this.name = member.getName();
         this.rate = calculateRate();
+        this.membership = member.getMembership();
         this.paid = paid;
         // When making an object you can set the due date based on current date +- days, can also test lateness.
         setDueDate(dueDateDays);

@@ -60,6 +60,29 @@ public class CSVMapper {
                 + delimiter + result.getDate();
     }
 
+    public Staff csvToStaff(String line) {
+        String[] tokens = line.split(delimiter, -1);
+        String name = tokens[0];
+        int id = Integer.parseInt(tokens[1]);
+        String password = tokens[2];
+        PrivilegeLevel privilege = switch(tokens[3]) {
+            case "Administrator" -> PrivilegeLevel.Administrator;
+            case "Cashier"       -> PrivilegeLevel.Cashier;
+            case "Trainer"       -> PrivilegeLevel.Trainer;
+            default -> throw new IllegalArgumentException(
+                    "Unknown privilege: " + tokens[3]);
+        };
+
+        return new Staff(name, id, password, privilege);
+    }
+
+    public String staffToCsv(Staff staff) {
+        return staff.getName()
+                + delimiter + staff.getID()
+                + delimiter + staff.getPassword()
+                + delimiter + staff.getPrivilegeLevel();
+    }
+
     private Member findMember(String name, List<Member> memberList) {
         for (Member member : memberList) {
             if (Objects.equals(member.getName(), name)) {
