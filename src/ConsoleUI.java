@@ -307,7 +307,7 @@ public class ConsoleUI {
 
         if (results.isEmpty()) {
             IO.println("No current members");
-            return;
+            displayCompetition();
         }
 
         IO.println("//Member List//");
