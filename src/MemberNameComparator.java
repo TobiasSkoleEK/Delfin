@@ -2,7 +2,7 @@ import java.text.Collator;
 import java.util.Comparator;
 import java.util.Locale;
 
-public class memberNameComparator implements Comparator<Result> {
+public class MemberNameComparator implements Comparator<Result> {
     @Override
     public int compare(Result result1, Result result2) {
 

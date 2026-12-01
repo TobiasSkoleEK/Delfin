@@ -2,7 +2,7 @@ import java.text.Collator;
 import java.util.Comparator;
 import java.util.Locale;
 
-public class eventComparator implements Comparator<Result> {
+public class EventComparator implements Comparator<Result> {
 
     final Collator collator = Collator.getInstance(Locale.of("da", "DK"));
 
