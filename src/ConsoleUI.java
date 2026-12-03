@@ -20,7 +20,7 @@ public class ConsoleUI {
                 continue;
             }
             boolean loggedIn = true;
-            while (loggedIn) {
+            while (loggedIn && isRunning) {
                 switch (staff.getPrivilegeLevel()) {
                     case Administrator -> displayMain();
                     case Cashier -> displayFinance();

@@ -13,9 +13,9 @@ public class FileReader {
     private final Path staffPath;
 
     public FileReader(Path dataDir, CSVMapper mapper) {
-        this.memberPath = dataDir.resolve("members.csv");
-        this.resultPath = dataDir.resolve("results.csv");
-        this.staffPath  = dataDir.resolve("staff.csv");
+        this.memberPath = dataDir.resolve("members");
+        this.resultPath = dataDir.resolve("results");
+        this.staffPath  = dataDir.resolve("staff");
         this.mapper = mapper;
     }
 
