@@ -1,23 +1,19 @@
 import java.time.LocalDate;
 
 public class MemberShipFee {
-    private final int age;
-    private final String name;
+    private final Member member;
     private final int seniorRate = 1600;
     private final int youthRate = 1000;
     private final int passiveRate = 500;
     private final int rate;
     private final int seniorDiscount = 25;
-    private final Membership membership;
     private boolean paid;
     private boolean isOverDue;
     private LocalDate dueDate;
 
     public MemberShipFee(Member member, boolean paid, int dueDateDays) {
-        this.age = member.getAge();
-        this.name = member.getName();
+        this.member = member;
         this.rate = calculateRate();
-        this.membership = member.getMembership();
         this.paid = paid;
         // When making an object you can set the due date based on current date +- days, can also test lateness.
         setDueDate(dueDateDays);
@@ -26,7 +22,8 @@ public class MemberShipFee {
     }
 
     public int calculateRate() {
-        switch (membership) {
+        int age = member.getAge();
+        switch (member.getMembership()) {
             case Passive -> { return passiveRate; }
             case Exercise -> {
                 if (age < 18) { return youthRate;}
@@ -47,15 +44,7 @@ public class MemberShipFee {
     }
 
     public String getName() {
-        return name;
-    }
-
-    public int getAge() {
-        return age;
-    }
-
-    public Membership getActivityType() {
-        return membership;
+        return member.getName();
     }
 
     public boolean isPaid() {
@@ -87,7 +76,7 @@ public class MemberShipFee {
     public String toString() {
         return String.format(
                 "%-30s Rate: %-10d Due Date: %-15s Paid: %-12b Overdue: %-12b",
-                "Name: " + name, rate, dueDate, paid, isOverDue
+                "Name: " + member.getName(), rate, dueDate, paid, isOverDue
         );
     }
 }
