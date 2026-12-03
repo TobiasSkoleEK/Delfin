@@ -1,3 +1,4 @@
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -9,11 +10,16 @@ public class Controller {
     List<Team> teamList = new ArrayList<Team>();
     List<Result> resultList = new ArrayList<Result>();
     List<Tournament> tournamentList = new ArrayList<Tournament>();
+    FileReader fileReader;
     MemberNameComparator memberNameComparator = new MemberNameComparator();
     ResultDateComparator resultDateComparator = new ResultDateComparator();
     ResultTimeComparator resultTimeComparator = new ResultTimeComparator();
     DisciplineComparator disciplineComparator = new DisciplineComparator();
     EventComparator eventComparator = new EventComparator();
+
+    public Controller(FileReader fileReader){
+        this.fileReader = fileReader;
+    }
 
     // --- Login ---
     public Staff findStaffByName(String name) {
@@ -194,6 +200,9 @@ public class Controller {
         return resultList.get(input);
     }
 
+    public List<Staff> getStaffList() {
+        return staffList;
+    }
 
     // Finders
     public Team findTeam(int id) {
@@ -248,5 +257,25 @@ public class Controller {
         return resultDateComparator;
     }
 
+    //CSV
+    public void loadDataFromCsv(){
+        try {
+            memberList = fileReader.loadMembers();
+            resultList = fileReader.loadResults(memberList);
+            staffList = fileReader.loadStaffs();
+        } catch(IOException e){
+            IO.println("Whoops.... something went wrong");
+        }
+    }
 
+    public void saveDataToCsv(){
+        try {
+            fileReader.saveMembers(memberList);
+            fileReader.saveResults(resultList);
+            fileReader.saveStaffs(staffList);
+
+        } catch (IOException | RuntimeException e) {
+            IO.println("Kunne ikke indlæse data: " + e.getMessage());
+        }
+    }
 }

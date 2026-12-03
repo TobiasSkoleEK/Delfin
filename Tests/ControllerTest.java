@@ -1,6 +1,7 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,7 +21,10 @@ class ControllerTest {
     @BeforeEach
     void setUp(){
         //Arrange
-        controller = new Controller();
+        CSVMapper csvMapper = new CSVMapper();
+        Path path = Path.of("/delfin");
+        FileReader fileReader = new FileReader(path, csvMapper);
+        controller = new Controller(fileReader);
 
         youthMember = new Member("Anders Andersen", 1,LocalDate.now().minusYears(16), Membership.Exercise);
         seniorMember = new Member("Biver Andersen", 3,LocalDate.now().minusYears(70), Membership.Exercise);
