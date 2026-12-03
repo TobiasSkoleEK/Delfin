@@ -217,9 +217,12 @@ public class Controller {
     // Functions
     public void moveTeamMember(int memberID, Team destinationTeam) {
         Member memberToMove = findMember(memberID);
-        Team originTeam = findTeam(memberToMove.getID());
+        for (Team team : teamList){
+            if (team.getMemberList().contains(memberToMove)){
+                team.removeMember(memberToMove);
+            }
+        }
         destinationTeam.addMember(memberToMove);
-        originTeam.removeMember(memberToMove);
     }
 
     //Sorting methods
