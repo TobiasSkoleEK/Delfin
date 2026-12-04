@@ -9,11 +9,6 @@ public class Controller {
     List<Team> teamList = new ArrayList<Team>();
     List<Result> resultList = new ArrayList<Result>();
     List<Tournament> tournamentList = new ArrayList<Tournament>();
-    MemberNameComparator memberNameComparator = new MemberNameComparator();
-    ResultDateComparator resultDateComparator = new ResultDateComparator();
-    ResultTimeComparator resultTimeComparator = new ResultTimeComparator();
-    DisciplineComparator disciplineComparator = new DisciplineComparator();
-    EventComparator eventComparator = new EventComparator();
 
     // --- Login ---
     public Staff findStaffByName(String name) {
@@ -37,6 +32,10 @@ public class Controller {
 
     void addResult (Result result) {
         resultList.add(result);
+    }
+
+    public void addTeams(Team... teams) {
+        teamList.addAll(List.of(teams));
     }
 
     // Removers
@@ -158,19 +157,6 @@ public class Controller {
     }
 
     // --- Trainer ---
-
-    Team unassigned = new Team(0);
-    Team JuniorCrawl = new Team(1);
-    Team JuniorBackcrawl = new Team(2);
-    Team JuniorButterfly = new Team(3);
-    Team JuniorBreaststroke = new Team(4);
-    Team SeniorCrawl = new Team(5);
-    Team SeniorBackcrawl = new Team(6);
-    Team SeniorButterfly = new Team(7);
-    Team SeniorBreaststroke = new Team(8);
-
-
-
     // Adders
     public void addTeamMember(Team team, Member member) {
         team.addMember(member);
@@ -221,29 +207,5 @@ public class Controller {
         destinationTeam.addMember(memberToMove);
         originTeam.removeMember(memberToMove);
     }
-
-    //Sorting methods
-
-
-    public DisciplineComparator getDisciplineComparator() {
-        return disciplineComparator;
-    }
-
-    public MemberNameComparator getMemberNameComparator() {
-        return memberNameComparator;
-    }
-
-    public ResultTimeComparator getResultTimeComparator() {
-        return resultTimeComparator;
-    }
-
-    public EventComparator getEventComparator() {
-        return eventComparator;
-    }
-
-    public ResultDateComparator getResultDateComparator() {
-        return resultDateComparator;
-    }
-
 
 }

@@ -3,8 +3,6 @@ void main() {
     Controller delfin = new Controller();
     ConsoleUI UI = new ConsoleUI(delfin);
 
-
-
     // Quick Test Data
     Staff admin   = new Staff("Paul",  1, "password", PrivilegeLevel.Administrator);
     Staff cashier = new Staff("Peter", 2, "password", PrivilegeLevel.Cashier);
@@ -30,6 +28,20 @@ void main() {
     delfin.addResult(result2);
     delfin.addResult(result3);
 
+    Team unassigned         = new Team(0);
+    Team juniorCrawl        = new Team(AgeGroup.Junior, SwimDisciplines.Crawl, 1);
+    Team juniorBackcrawl    = new Team(AgeGroup.Junior,SwimDisciplines.Backcrawl,2);
+    Team juniorButterfly    = new Team(AgeGroup.Junior,SwimDisciplines.Butterfly, 3);
+    Team juniorBreaststroke = new Team(AgeGroup.Junior,SwimDisciplines.Breaststroke, 4);
+    Team seniorCrawl        = new Team(AgeGroup.Senior,SwimDisciplines.Crawl, 5);
+    Team seniorBackcrawl    = new Team(AgeGroup.Senior,SwimDisciplines.Backcrawl, 6);
+    Team seniorButterfly    = new Team(AgeGroup.Senior,SwimDisciplines.Butterfly, 7);
+    Team seniorBreaststroke = new Team(AgeGroup.Senior,SwimDisciplines.Breaststroke, 8);
+
+    delfin.addTeams(unassigned,
+            juniorCrawl, juniorBackcrawl, juniorButterfly, juniorBreaststroke,
+            seniorCrawl, seniorBackcrawl, seniorButterfly, seniorBreaststroke);
+
     delfin.createMemberDues();
     // Quick test data for finance
     MemberShipFee fee = delfin.getDuesList().get(0);
@@ -42,4 +54,6 @@ void main() {
 
     IO.println();
     UI.run();
+
+
 }
