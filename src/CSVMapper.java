@@ -153,6 +153,8 @@ public class CSVMapper {
                 + delimiter + team.swimDisciplines
                 + delimiter + memberIDs
                 + delimiter + staffIDs;
+    }
+
     public Tournament csvToTournament(String line){
         String[] tokens = line.split(delimiter, -1);
         String tournamentName = tokens[0];

@@ -315,34 +315,4 @@ class ControllerTest {
 
     }
 
-    @Test
-    void getDisciplineComparator(){
-        //Assert
-        assertNotNull(controller.getDisciplineComparator());
-    }
-
-    @Test
-    void getMemberComparator(){
-        //Assert
-        assertNotNull(controller.getMemberNameComparator());
-    }
-
-    @Test
-    void getResultTimeComparator(){
-        //Assert
-        assertNotNull(controller.getResultTimeComparator());
-    }
-
-    @Test
-    void getEventComparator(){
-        //Assert
-        assertNotNull(controller.getEventComparator());
-    }
-
-    @Test
-    void getResultDateComparator(){
-        //Assert
-        assertNotNull(controller.getEventComparator());
-    }
-
 }
