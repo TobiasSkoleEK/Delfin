@@ -107,6 +107,15 @@ public class Controller {
         throw new IllegalArgumentException("Member ID not found: " + ID);
     }
 
+    public Tournament findTournament(String name){
+        for (Tournament tournament : tournamentList){
+            if (tournament.getName() == name){
+                return tournament;
+            }
+        }
+        throw new IllegalArgumentException("Tournament name not found: " + name);
+    }
+
     // --- Cashier Commands ---
 
     // Adders

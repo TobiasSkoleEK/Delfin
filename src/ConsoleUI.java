@@ -261,6 +261,7 @@ public class ConsoleUI {
             case "2" -> displayTrainingResults();
             case "3" -> viewTournaments();
             case "4" -> createTournament();
+            case "5" -> removeTournament();
             case "e" -> exit();
             default -> {
                 IO.println("Invalid Command");
@@ -415,6 +416,22 @@ public class ConsoleUI {
        Tournament tournament = new Tournament(name, date);
         delfin.addTournament(tournament);
     }
+
+    private void removeTournament(){
+            IO.println("///Remove Tournament///");
+            String name;
+
+            // Name
+            try {
+                 name = IO.readln("Name: ");
+            } catch (NumberFormatException e) {
+                IO.println("Invalid ID — must be a number.");
+                return;
+            }
+
+            Tournament tournament = delfin.findTournament(name);
+            delfin.removeTournament(tournament);
+        }
 
 
 
