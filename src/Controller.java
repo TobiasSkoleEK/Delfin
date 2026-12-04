@@ -10,12 +10,6 @@ public class Controller {
     List<Team> teamList = new ArrayList<Team>();
     List<Result> resultList = new ArrayList<Result>();
     List<Tournament> tournamentList = new ArrayList<Tournament>();
-    FileReader fileReader;
-    MemberNameComparator memberNameComparator = new MemberNameComparator();
-    ResultDateComparator resultDateComparator = new ResultDateComparator();
-    ResultTimeComparator resultTimeComparator = new ResultTimeComparator();
-    DisciplineComparator disciplineComparator = new DisciplineComparator();
-    EventComparator eventComparator = new EventComparator();
 
     public Controller(FileReader fileReader){
         this.fileReader = fileReader;
@@ -45,6 +39,8 @@ public class Controller {
         resultList.add(result);
     }
 
+    public void addTeams(Team... teams) {
+        teamList.addAll(List.of(teams));
     void addTournament(Tournament tournament) {
         tournamentList.add(tournament);
     }
@@ -181,19 +177,6 @@ public class Controller {
     }
 
     // --- Trainer ---
-
-    Team unassigned = new Team(0);
-    Team JuniorCrawl = new Team(1);
-    Team JuniorBackcrawl = new Team(2);
-    Team JuniorButterfly = new Team(3);
-    Team JuniorBreaststroke = new Team(4);
-    Team SeniorCrawl = new Team(5);
-    Team SeniorBackcrawl = new Team(6);
-    Team SeniorButterfly = new Team(7);
-    Team SeniorBreaststroke = new Team(8);
-
-
-
     // Adders
     public void addTeamMember(Team team, Member member) {
         team.addMember(member);

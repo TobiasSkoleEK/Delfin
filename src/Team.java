@@ -2,11 +2,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Team {
+    AgeGroup ageGroup;
+    SwimDisciplines swimDisciplines;
     int id;
     List<Member> memberList;
     List<Staff> staffList; // Has a staffList because you can have 1 or more coaches on a team
     List<Result> resultList; // removable
+    public Team(AgeGroup ageGroup, SwimDisciplines swimDisciplines, int id) {
+        this.ageGroup = ageGroup;
+        this.swimDisciplines = swimDisciplines;
+        this.id = id;
+        this.memberList = new ArrayList<>();
+        this.staffList = new ArrayList<>();
+        this.resultList = new ArrayList<>();
+    }
+
     public Team(int id) {
+        this.ageGroup = AgeGroup.Unassigned;
+        this.swimDisciplines = SwimDisciplines.Unassigned;
         this.id = id;
         this.memberList = new ArrayList<>();
         this.staffList = new ArrayList<>();
@@ -31,6 +44,13 @@ public class Team {
     //}
 
     //Getters
+    public String getName() {
+        if (ageGroup == AgeGroup.Unassigned && swimDisciplines == SwimDisciplines.Unassigned) {
+            return "Unassigned";
+        }
+        return ageGroup + " " + swimDisciplines;
+    }
+
     public int getId() {
         return id;
     }
@@ -65,4 +85,8 @@ public class Team {
         return resultList;
     }
 
+    @Override
+    public String toString() {
+        return String.format("(%d) %s", id, getName());
+    }
 }
