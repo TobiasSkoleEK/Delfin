@@ -45,6 +45,10 @@ public class Controller {
         resultList.add(result);
     }
 
+    void addTournament(Tournament tournament) {
+        tournamentList.add(tournament);
+    }
+
     // Removers
     void removeMember(Member member) {
         memberList.remove(member);
@@ -52,6 +56,10 @@ public class Controller {
 
     void removeStaff(Staff staff) {
         staffList.remove(staff);
+    }
+
+    void removeTournament(Tournament tournament){
+        tournamentList.remove(tournament);
     }
 
     // Getters
@@ -97,6 +105,15 @@ public class Controller {
             }
         }
         throw new IllegalArgumentException("Member ID not found: " + ID);
+    }
+
+    public Tournament findTournament(String name){
+        for (Tournament tournament : tournamentList){
+            if (tournament.getName() == name){
+                return tournament;
+            }
+        }
+        throw new IllegalArgumentException("Tournament name not found: " + name);
     }
 
     // --- Cashier Commands ---
@@ -263,6 +280,7 @@ public class Controller {
             memberList = fileReader.loadMembers();
             resultList = fileReader.loadResults(memberList);
             staffList = fileReader.loadStaffs();
+            tournamentList = fileReader.loadTournaments();
         } catch(IOException e){
             IO.println("Whoops.... something went wrong");
         }
@@ -273,6 +291,7 @@ public class Controller {
             fileReader.saveMembers(memberList);
             fileReader.saveResults(resultList);
             fileReader.saveStaffs(staffList);
+            fileReader.saveTournaments(tournamentList);
 
         } catch (IOException | RuntimeException e) {
             IO.println("Kunne ikke indlæse data: " + e.getMessage());
