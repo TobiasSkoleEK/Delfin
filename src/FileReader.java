@@ -11,11 +11,13 @@ public class FileReader {
     private final Path memberPath;
     private final Path resultPath;
     private final Path staffPath;
+    private final Path teamPath;
 
     public FileReader(Path dataDir, CSVMapper mapper) {
         this.memberPath = dataDir.resolve("members.csv");
         this.resultPath = dataDir.resolve("results.csv");
         this.staffPath  = dataDir.resolve("staff.csv");
+        this.teamPath = dataDir.resolve("teams.csv");
         this.mapper = mapper;
     }
 
@@ -94,5 +96,28 @@ public class FileReader {
         }
     }
 
+    // Teams
+    public void saveTeams(List<Team> teamList) throws IOException {
+        try (BufferedWriter bufferedWriter = Files.newBufferedWriter(teamPath)) {
+            for (Team team : teamList) {
+                bufferedWriter.write(mapper.teamToCsv(team));
+                bufferedWriter.newLine();
+            }
+        }
+    }
+
+    public List<Team> loadTeams(List<Member> memberList, List<Staff> staffList) throws IOException {
+        List<Team> teams = new ArrayList<>();
+        if (!Files.exists(teamPath)) {
+            return teams;
+        }
+        try (BufferedReader bufferedReader = Files.newBufferedReader(teamPath)) {
+            String line;
+            while ((line = bufferedReader.readLine()) != null) {
+                teams.add(mapper.csvToTeam(line, memberList, staffList));
+            }
+            return teams;
+        }
+    }
 
 }
