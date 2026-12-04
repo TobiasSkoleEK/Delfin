@@ -61,7 +61,7 @@ public class ConsoleUI {
         IO.println("3. Competition Management");
         IO.println("e. Exit");
 
-        switch(input()){
+        switch (input()) {
             case "1" -> displayMember();
             case "2" -> displayFinance();
             case "3" -> displayCompetition();
@@ -81,7 +81,7 @@ public class ConsoleUI {
         IO.println("b. Back");
         IO.println("e. Exit");
 
-        switch(input()) {
+        switch (input()) {
             case "1" -> viewMembers();
             case "2" -> addMember();
             case "3" -> editMember();
@@ -106,7 +106,7 @@ public class ConsoleUI {
 
     private void addMember() {
         String name;
-        int id = delfin.getMembers().size()+1;
+        int id = delfin.getMembers().size() + 1;
         LocalDate birth;
         Membership membership = Membership.Passive;
 
@@ -130,7 +130,8 @@ public class ConsoleUI {
                 for (Membership m : Membership.values()) {
                     if (m.name().equalsIgnoreCase(input)) {
                         membership = m;
-                    };
+                    }
+                    ;
                 }
             }
         } catch (IllegalArgumentException e) {
@@ -213,36 +214,37 @@ public class ConsoleUI {
             }
         }
     }
-        private void displayAccount() {
-            IO.println("///Accounts///");
-            if (delfin.getDuesList().isEmpty()){
-                IO.println("List is empty");
-            }
-            for (MemberShipFee fee : delfin.getDuesList()){
-                IO.println(fee);
-            }
-        }
 
-        private void displayOverduePayments() {
-            IO.println("///Overdue Payments///");
-            if (delfin.getOverduePayments().isEmpty()){
-                IO.println("List is empty");
-            }
-            for (MemberShipFee overduePayment : delfin.getOverduePayments()){
-                IO.println(overduePayment);
-            }
+    private void displayAccount() {
+        IO.println("///Accounts///");
+        if (delfin.getDuesList().isEmpty()) {
+            IO.println("List is empty");
         }
+        for (MemberShipFee fee : delfin.getDuesList()) {
+            IO.println(fee);
+        }
+    }
 
-        private void displayReports() {
-            IO.println("///Reports///");
-            IO.println("Total dues paid: " + delfin.totalPaid() + " kr.");
-            IO.println("Total dues owed: " + delfin.totalOwed() + " kr.");
+    private void displayOverduePayments() {
+        IO.println("///Overdue Payments///");
+        if (delfin.getOverduePayments().isEmpty()) {
+            IO.println("List is empty");
         }
+        for (MemberShipFee overduePayment : delfin.getOverduePayments()) {
+            IO.println(overduePayment);
+        }
+    }
 
-        private void displayProjections() {
-            IO.println("///Projections///");
-            IO.println("Total dues expected: " + delfin.totalExpected() + " kr.");
-        }
+    private void displayReports() {
+        IO.println("///Reports///");
+        IO.println("Total dues paid: " + delfin.totalPaid() + " kr.");
+        IO.println("Total dues owed: " + delfin.totalOwed() + " kr.");
+    }
+
+    private void displayProjections() {
+        IO.println("///Projections///");
+        IO.println("Total dues expected: " + delfin.totalExpected() + " kr.");
+    }
 
     // Trainer Menus //
 
@@ -251,17 +253,21 @@ public class ConsoleUI {
         IO.println("1. Competitive Teams");
         IO.println("2. View Training Results");
         IO.println("3. View tournaments");
+        IO.println("4. Create Tournament");
+        IO.println("e. Exit");
         String input = IO.readln("Input: ");
         switch (input) {
             case "1" -> displayCompetitiveTeams();
             case "2" -> displayTrainingResults();
             case "3" -> viewTournaments();
+            case "4" -> createTournament();
+            case "e" -> exit();
             default -> {
                 IO.println("Invalid Command");
                 displayCompetition();
             }
-            }
         }
+    }
 
     private void displayCompetitiveTeams() {
         IO.println("/// Team Management ///");
@@ -325,17 +331,15 @@ public class ConsoleUI {
         if (results.isEmpty()) {
             IO.println("No results on record");
             displayCompetition();
-        }
-
-        else {
+        } else {
             try {
                 for (int i = 0; i < 5; i++) {
                     IO.println("Position " + (i + 1) + ". " + results.get(i));
                 }
-            }catch(Exception e){
+            } catch (Exception e) {
                 IO.println("There is less than 5 training results");
             }
-            }
+        }
 //            IO.println("//Top Club Results//");
 //            IO.println("Position 1. " + delfin.getResultTimeComparator());
 //            IO.println("Position 2. " + delfin.getResultTimeComparator());
@@ -343,7 +347,7 @@ public class ConsoleUI {
 //            IO.println("Position 4. " + delfin.getResult(3));
 //            IO.println("Position 5. " + delfin.getResult(4));
 //            displayTrainingResults();
-        }
+    }
 
 
     private void viewTournaments() {
@@ -361,14 +365,14 @@ public class ConsoleUI {
     }
 
 
-    private void moveMember(){
+    private void moveMember() {
 
         int memberID = Integer.parseInt(IO.readln("Input Member ID : "));
         int teamID = Integer.parseInt(IO.readln("Input ID of team member will be moved to : "));
         delfin.moveTeamMember(memberID, delfin.findTeam(teamID));
     }
 
-    private void viewTeams(){ // This method finds teams then allows to view members on a team chosen.
+    private void viewTeams() { // This method finds teams then allows to view members on a team chosen.
         // This method requires a IO print to display the names of each team.
 
         IO.println("/// Teams ///");
@@ -390,6 +394,26 @@ public class ConsoleUI {
             case "n" -> displayCompetitiveTeams();
 
         }
+    }
+
+
+    private void createTournament() {
+        String name;
+        LocalDate date;
+
+        name = IO.readln("Tournament name: ");
+
+        // Birthdate
+        try {
+            String input = IO.readln("Tournament date: ").trim();
+            input = input.replaceAll("\\D+", "-");  // \d = digit, \D non-digit
+            date = LocalDate.parse(input);
+        } catch (DateTimeParseException e) {
+            IO.println("Invalid date — Use format yyyy-mm-dd");
+            return;
+        }
+       Tournament tournament = new Tournament(name, date);
+        delfin.addTournament(tournament);
     }
 
 
