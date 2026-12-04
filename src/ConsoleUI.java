@@ -205,17 +205,17 @@ public class ConsoleUI {
             IO.println("e. Exit");
 
             switch (input()) {
-                case "1" -> displayAccount();
-                case "2" -> displayOverduePayments();
-                case "3" -> displayReports();
-                case "4" -> displayProjections();
+                case "1" -> viewAccounts();
+                case "2" -> viewOverduePayments();
+                case "3" -> viewReports();
+                case "4" -> viewProjections();
                 case "b" -> inDisplayFinance = false;
                 case "e" -> isRunning = false;
             }
         }
     }
 
-    private void displayAccount() {
+    private void viewAccounts() {
         IO.println("///Accounts///");
         if (delfin.getDuesList().isEmpty()) {
             IO.println("List is empty");
@@ -225,7 +225,7 @@ public class ConsoleUI {
         }
     }
 
-    private void displayOverduePayments() {
+    private void viewOverduePayments() {
         IO.println("///Overdue Payments///");
         if (delfin.getOverduePayments().isEmpty()) {
             IO.println("List is empty");
@@ -235,13 +235,13 @@ public class ConsoleUI {
         }
     }
 
-    private void displayReports() {
+    private void viewReports() {
         IO.println("///Reports///");
         IO.println("Total dues paid: " + delfin.totalPaid() + " kr.");
         IO.println("Total dues owed: " + delfin.totalOwed() + " kr.");
     }
 
-    private void displayProjections() {
+    private void viewProjections() {
         IO.println("///Projections///");
         IO.println("Total dues expected: " + delfin.totalExpected() + " kr.");
     }
