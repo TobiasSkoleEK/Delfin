@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class ResultDateComparatorTest {
     @Test
-    void testSortByTime() {
+    void testSortByDate() {
         //Arrange
         Member member = new Member("Test Testensen", 1, LocalDate.of(2000, 1, 1), Membership.Passive);
         Result result1 = new Result("Event", member, 30.5, SwimDisciplines.Backcrawl, true, LocalDate.of(2025, 5, 5));
