@@ -6,7 +6,7 @@ public class CSVMapper {
 
     private String delimiter = ",";
 
-    // Members
+    // Member
     public Member csvToMember(String line) {
         String[] tokens = line.split(delimiter, -1);
         String name = tokens[0];
@@ -30,7 +30,7 @@ public class CSVMapper {
                 + delimiter + member.getMembership();
     }
 
-    // Results
+    // Result
     public Result csvToResult(String line, List<Member> memberList) {
         String[] tokens = line.split(delimiter, -1);
         String event = tokens[0];
@@ -43,7 +43,8 @@ public class CSVMapper {
             case "Breaststroke" -> SwimDisciplines.Breaststroke;
             case "Butterfly" -> SwimDisciplines.Butterfly;
             default -> throw new IllegalArgumentException(
-                    "Unknown membership: " + tokens[3]);};
+                    "Unknown membership: " + tokens[3]);
+        };
 
         boolean isTournament = Boolean.parseBoolean(tokens[4]);
         LocalDate date = LocalDate.parse(tokens[5]);
@@ -60,6 +61,7 @@ public class CSVMapper {
                 + delimiter + result.getDate();
     }
 
+    // Staff
     public Staff csvToStaff(String line) {
         String[] tokens = line.split(delimiter, -1);
         String name = tokens[0];
@@ -83,11 +85,95 @@ public class CSVMapper {
                 + delimiter + staff.getPrivilegeLevel();
     }
 
+    // Team
+    public Team csvToTeam(String line, List<Member> memberList, List<Staff> staffList) {
+        String[] tokens = line.split(delimiter, -1);
+        int id = Integer.parseInt(tokens[0]);
+
+        AgeGroup ageGroup = switch (tokens[1]) {
+            case "Junior"     -> AgeGroup.Junior;
+            case "Senior"     -> AgeGroup.Senior;
+            case "Unassigned" -> AgeGroup.Unassigned;
+            default -> throw new IllegalArgumentException(
+                    "Unknown age group: " + tokens[1]);
+        };
+
+        SwimDisciplines discipline = switch (tokens[2]) {
+            case "Butterfly"    -> SwimDisciplines.Butterfly;
+            case "Crawl"        -> SwimDisciplines.Crawl;
+            case "Backcrawl"    -> SwimDisciplines.Backcrawl;
+            case "Breaststroke" -> SwimDisciplines.Breaststroke;
+            case "Unassigned"   -> SwimDisciplines.Unassigned;
+            default -> throw new IllegalArgumentException(
+                    "Unknown discipline: " + tokens[2]);
+        };
+
+        Team team = new Team(ageGroup, discipline, id); // f.ex: Junior,Crawl,2,,
+
+        //members
+        if (tokens.length > 3 && !tokens[3].isBlank()) {
+            for (String memberID : tokens[3].split(";")) {
+                Member member = findMemberById(Integer.parseInt(memberID.trim()), memberList);
+                if (member != null) {
+                    team.addMember(member);
+                }
+            }
+        }
+        //staff
+        if (tokens.length > 4 && !tokens[4].isBlank()) {
+            for (String staffID : tokens[4].split(";")) {
+                Staff staff = findStaffById(Integer.parseInt(staffID.trim()), staffList);
+                if (staff != null) {
+                    team.addStaff(staff);
+                }
+            }
+        }
+        return team;
+    }
+
+    public String teamToCsv(Team team) {
+        String memberIDs = "";
+        for (Member member : team.getMemberList()) {
+            if (!memberIDs.isEmpty()) {     // to avoid an extra ";" at the beginning
+                memberIDs += ";";
+            }
+            memberIDs += member.getID();
+        }
+
+        String staffIDs = "";
+        for (Staff staff : team.getStaffList()) {
+            if (!staffIDs.isEmpty()) {
+                staffIDs += ";";
+            }
+            staffIDs += staff.getID();
+        }
+
+        return team.getId()
+                + delimiter + team.ageGroup
+                + delimiter + team.swimDisciplines
+                + delimiter + memberIDs
+                + delimiter + staffIDs;
+    }
+
     private Member findMember(String name, List<Member> memberList) {
         for (Member member : memberList) {
             if (Objects.equals(member.getName(), name)) {
                 return member;
             }
+        }
+        return null;
+    }
+
+    private Member findMemberById(int id, List<Member> memberList) {
+        for (Member member : memberList) {
+            if (member.getID() == id) return member;
+        }
+        return null;
+    }
+
+    private Staff findStaffById(int id, List<Staff> staffList) {
+        for (Staff staff : staffList) {
+            if (staff.getID() == id) return staff;
         }
         return null;
     }
