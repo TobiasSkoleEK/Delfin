@@ -12,19 +12,14 @@ public class FileReader {
     private final Path resultPath;
     private final Path staffPath;
     private final Path teamPath;
-
-    public FileReader(Path dataDir, CSVMapper mapper) {
-        this.memberPath = dataDir.resolve("members.csv");
-        this.resultPath = dataDir.resolve("results.csv");
-        this.staffPath  = dataDir.resolve("staff.csv");
-        this.teamPath = dataDir.resolve("teams.csv");
     private final Path tournamentPath;
 
     public FileReader(Path dataDir, CSVMapper mapper) {
         this.memberPath = dataDir.resolve("members");
         this.resultPath = dataDir.resolve("results");
-        this.staffPath  = dataDir.resolve("staff");
+        this.staffPath = dataDir.resolve("staff");
         this.tournamentPath = dataDir.resolve("tournament");
+        this.teamPath = dataDir.resolve("team");
         this.mapper = mapper;
     }
 
@@ -108,7 +103,12 @@ public class FileReader {
         try (BufferedWriter bufferedWriter = Files.newBufferedWriter(teamPath)) {
             for (Team team : teamList) {
                 bufferedWriter.write(mapper.teamToCsv(team));
-    public void saveTournaments(List<Tournament> tournamentList) throws IOException{
+                bufferedWriter.newLine();
+            }
+        }
+    }
+
+    public void saveTournaments(List<Tournament> tournamentList) throws IOException {
         try (BufferedWriter bufferedWriter = Files.newBufferedWriter(tournamentPath)) {
             for (Tournament tournament : tournamentList) {
                 String line = mapper.tournamentToCsv(tournament);
@@ -129,18 +129,20 @@ public class FileReader {
                 teams.add(mapper.csvToTeam(line, memberList, staffList));
             }
             return teams;
-    public List<Tournament> loadTournaments() throws IOException {
-        List<Tournament> tournaments = new ArrayList<>();
-        if (!Files.exists(tournamentPath)) {
-            return tournaments;
-        }
-        try (BufferedReader bufferedReader = Files.newBufferedReader(tournamentPath)) {
-            String line;
-            while ((line = bufferedReader.readLine()) != null) {
-                tournaments.add(mapper.csvToTournament(line));
-            }
-            return tournaments;
         }
     }
 
-}
+        public List<Tournament> loadTournaments () throws IOException {
+            List<Tournament> tournaments = new ArrayList<>();
+            if (!Files.exists(tournamentPath)) {
+                return tournaments;
+            }
+            try (BufferedReader bufferedReader = Files.newBufferedReader(tournamentPath)) {
+                String line;
+                while ((line = bufferedReader.readLine()) != null) {
+                    tournaments.add(mapper.csvToTournament(line));
+                }
+                return tournaments;
+            }
+        }
+    }

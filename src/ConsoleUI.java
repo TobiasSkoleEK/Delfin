@@ -327,7 +327,7 @@ public class ConsoleUI {
 
     private void viewTopResults() {
         List<Result> results = delfin.getResultList();
-        results.sort(delfin.resultTimeComparator);
+        results.sort(new ResultTimeComparator());
 
         if (results.isEmpty()) {
             IO.println("No results on record");
@@ -341,13 +341,6 @@ public class ConsoleUI {
                 IO.println("There is less than 5 training results");
             }
         }
-//            IO.println("//Top Club Results//");
-//            IO.println("Position 1. " + delfin.getResultTimeComparator());
-//            IO.println("Position 2. " + delfin.getResultTimeComparator());
-//            IO.println("Position 3. " + delfin.getResultTimeComparator());
-//            IO.println("Position 4. " + delfin.getResult(3));
-//            IO.println("Position 5. " + delfin.getResult(4));
-//            displayTrainingResults();
     }
 
 

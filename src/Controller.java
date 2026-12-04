@@ -10,6 +10,7 @@ public class Controller {
     List<Team> teamList = new ArrayList<Team>();
     List<Result> resultList = new ArrayList<Result>();
     List<Tournament> tournamentList = new ArrayList<Tournament>();
+    FileReader fileReader;
 
     public Controller(FileReader fileReader){
         this.fileReader = fileReader;
@@ -41,6 +42,8 @@ public class Controller {
 
     public void addTeams(Team... teams) {
         teamList.addAll(List.of(teams));
+    }
+
     void addTournament(Tournament tournament) {
         tournamentList.add(tournament);
     }
@@ -234,29 +237,6 @@ public class Controller {
         destinationTeam.addMember(memberToMove);
     }
 
-    //Sorting methods
-
-
-    public DisciplineComparator getDisciplineComparator() {
-        return disciplineComparator;
-    }
-
-    public MemberNameComparator getMemberNameComparator() {
-        return memberNameComparator;
-    }
-
-    public ResultTimeComparator getResultTimeComparator() {
-        return resultTimeComparator;
-    }
-
-    public EventComparator getEventComparator() {
-        return eventComparator;
-    }
-
-    public ResultDateComparator getResultDateComparator() {
-        return resultDateComparator;
-    }
-
     //CSV
     public void loadDataFromCsv(){
         try {
@@ -264,6 +244,7 @@ public class Controller {
             resultList = fileReader.loadResults(memberList);
             staffList = fileReader.loadStaffs();
             tournamentList = fileReader.loadTournaments();
+            teamList = fileReader.loadTeams(memberList, staffList);
         } catch(IOException e){
             IO.println("Whoops.... something went wrong");
         }
@@ -275,7 +256,7 @@ public class Controller {
             fileReader.saveResults(resultList);
             fileReader.saveStaffs(staffList);
             fileReader.saveTournaments(tournamentList);
-
+            fileReader.saveTeams(teamList);
         } catch (IOException | RuntimeException e) {
             IO.println("Kunne ikke indlæse data: " + e.getMessage());
         }
