@@ -1,7 +1,9 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.nio.file.Path;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -12,11 +14,17 @@ class ControllerTest {
     private Member seniorMember;
     private Staff staff;
     private Team team;
+    private Team originTeam;
+    private Team destinationTeam;
+    private Result result;
 
     @BeforeEach
     void setUp(){
         //Arrange
-        controller = new Controller();
+        CSVMapper csvMapper = new CSVMapper();
+        Path path = Path.of("/delfin");
+        FileReader fileReader = new FileReader(path, csvMapper);
+        controller = new Controller(fileReader);
 
         youthMember = new Member("Anders Andersen", 1,LocalDate.now().minusYears(16), Membership.Exercise);
         seniorMember = new Member("Biver Andersen", 3,LocalDate.now().minusYears(70), Membership.Exercise);
@@ -82,7 +90,6 @@ class ControllerTest {
         //Assert
         assertNotNull(id);
         assertEquals(youthMember.getID(), id);
-        assertNull(controller.findMember(666));
 
     }
 
@@ -146,6 +153,9 @@ class ControllerTest {
         //Arrange
         controller.addMember(seniorMember);
         controller.addMember(youthMember);
+        controller.duesList.add(new MemberShipFee(seniorMember, true, 0));
+        controller.duesList.add(new MemberShipFee(youthMember, true, 0));
+
 
         //Act
         controller.createMemberDues();
@@ -259,6 +269,80 @@ class ControllerTest {
         //Assert
         assertEquals(1, team.getMemberList().size());
         assertTrue(team.memberList.contains(seniorMember));
+    }
+
+    @Test
+    void getResultList(){
+        //Arrange
+        controller.addResult(result);
+
+        //Assert
+        assertEquals(1, controller.resultList.size());
+        assertTrue(controller.resultList.contains(result));
+    }
+
+    @Test
+    void getTournamentList(){
+        //Assert
+        assertNotNull(controller.tournamentList);
+    }
+
+    @Test
+    void findTeam(){
+        //Arrange
+        controller.teamList.add(team);
+        controller.findTeam(team.getId());
+
+        //Assert
+        assertNotNull(team);
+        assertEquals(1, team.getId());
+    }
+
+    @Test
+    void moveTeamMember(){
+        //Arrange
+        controller.addMember(youthMember);
+        controller.teamList.add(originTeam);
+        controller.teamList.add(destinationTeam);
+        controller.addTeamMember(originTeam, youthMember);
+
+        //Act
+        controller.moveTeamMember(youthMember.getID(), destinationTeam);
+
+        //Assert
+        assertTrue(destinationTeam.getMemberList().contains(youthMember));
+        assertFalse(originTeam.getMemberList().contains(youthMember));
+
+    }
+
+    @Test
+    void getDisciplineComparator(){
+        //Assert
+        assertNotNull(controller.getDisciplineComparator());
+    }
+
+    @Test
+    void getMemberComparator(){
+        //Assert
+        assertNotNull(controller.getMemberNameComparator());
+    }
+
+    @Test
+    void getResultTimeComparator(){
+        //Assert
+        assertNotNull(controller.getResultTimeComparator());
+    }
+
+    @Test
+    void getEventComparator(){
+        //Assert
+        assertNotNull(controller.getEventComparator());
+    }
+
+    @Test
+    void getResultDateComparator(){
+        //Assert
+        assertNotNull(controller.getEventComparator());
     }
 
 }

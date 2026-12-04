@@ -1,6 +1,9 @@
 void main() {
+    CSVMapper csvMapper = new CSVMapper();
+    Path path = Path.of("delfin");
+    FileReader fileReader = new FileReader(path, csvMapper);
 
-    Controller delfin = new Controller();
+    Controller delfin = new Controller(fileReader);
     ConsoleUI UI = new ConsoleUI(delfin);
 
     // Quick Test Data
@@ -49,6 +52,7 @@ void main() {
     delfin.setFeePaid(fee, false);
     //-------------------------------------------------
     IO.println(delfin.getDuesList());
+    delfin.loadDataFromCsv();
 
     // Program Start
 
@@ -56,4 +60,5 @@ void main() {
     UI.run();
 
 
+    delfin.saveDataToCsv();
 }

@@ -1,3 +1,4 @@
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -9,6 +10,10 @@ public class Controller {
     List<Team> teamList = new ArrayList<Team>();
     List<Result> resultList = new ArrayList<Result>();
     List<Tournament> tournamentList = new ArrayList<Tournament>();
+
+    public Controller(FileReader fileReader){
+        this.fileReader = fileReader;
+    }
 
     // --- Login ---
     public Staff findStaffByName(String name) {
@@ -36,6 +41,8 @@ public class Controller {
 
     public void addTeams(Team... teams) {
         teamList.addAll(List.of(teams));
+    void addTournament(Tournament tournament) {
+        tournamentList.add(tournament);
     }
 
     // Removers
@@ -45,6 +52,10 @@ public class Controller {
 
     void removeStaff(Staff staff) {
         staffList.remove(staff);
+    }
+
+    void removeTournament(Tournament tournament){
+        tournamentList.remove(tournament);
     }
 
     // Getters
@@ -90,6 +101,15 @@ public class Controller {
             }
         }
         throw new IllegalArgumentException("Member ID not found: " + ID);
+    }
+
+    public Tournament findTournament(String name){
+        for (Tournament tournament : tournamentList){
+            if (tournament.getName() == name){
+                return tournament;
+            }
+        }
+        throw new IllegalArgumentException("Tournament name not found: " + name);
     }
 
     // --- Cashier Commands ---
@@ -180,6 +200,9 @@ public class Controller {
         return resultList.get(input);
     }
 
+    public List<Staff> getStaffList() {
+        return staffList;
+    }
 
     // Finders
     public Team findTeam(int id) {
@@ -203,9 +226,58 @@ public class Controller {
     // Functions
     public void moveTeamMember(int memberID, Team destinationTeam) {
         Member memberToMove = findMember(memberID);
-        Team originTeam = findTeam(memberToMove.getID());
+        for (Team team : teamList){
+            if (team.getMemberList().contains(memberToMove)){
+                team.removeMember(memberToMove);
+            }
+        }
         destinationTeam.addMember(memberToMove);
-        originTeam.removeMember(memberToMove);
     }
 
+    //Sorting methods
+
+
+    public DisciplineComparator getDisciplineComparator() {
+        return disciplineComparator;
+    }
+
+    public MemberNameComparator getMemberNameComparator() {
+        return memberNameComparator;
+    }
+
+    public ResultTimeComparator getResultTimeComparator() {
+        return resultTimeComparator;
+    }
+
+    public EventComparator getEventComparator() {
+        return eventComparator;
+    }
+
+    public ResultDateComparator getResultDateComparator() {
+        return resultDateComparator;
+    }
+
+    //CSV
+    public void loadDataFromCsv(){
+        try {
+            memberList = fileReader.loadMembers();
+            resultList = fileReader.loadResults(memberList);
+            staffList = fileReader.loadStaffs();
+            tournamentList = fileReader.loadTournaments();
+        } catch(IOException e){
+            IO.println("Whoops.... something went wrong");
+        }
+    }
+
+    public void saveDataToCsv(){
+        try {
+            fileReader.saveMembers(memberList);
+            fileReader.saveResults(resultList);
+            fileReader.saveStaffs(staffList);
+            fileReader.saveTournaments(tournamentList);
+
+        } catch (IOException | RuntimeException e) {
+            IO.println("Kunne ikke indlæse data: " + e.getMessage());
+        }
+    }
 }

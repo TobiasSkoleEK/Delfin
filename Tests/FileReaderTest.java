@@ -16,7 +16,7 @@ public class FileReaderTest {
     Path tempDir;
 
     @Test
-    void testSaveMembers() throws IOException {
+    void testSaveSingleMembers() throws IOException {
         //Arrange
         FileReader fileReader = new FileReader(tempDir, new CSVMapper());
         List<Member> members = new ArrayList<>();
@@ -37,7 +37,7 @@ public class FileReaderTest {
     }
 
     @Test
-    void testLoadMembers() throws IOException {
+    void testLoadSingleMembers() throws IOException {
         //Arrange
         Files.writeString(tempDir.resolve("members.csv"), "Test Testensen,1,2007-07-07,Passive");
         FileReader fileReader = new FileReader(tempDir, new CSVMapper());
@@ -81,11 +81,9 @@ public class FileReaderTest {
 
     //test af results
     @Test
-    void testSaveResults() throws IOException {
+    void testSaveSingleResults() throws IOException {
         //Arrange
         Member member = new Member("Test Testensen", 1, LocalDate.of(2007, 7, 7), Membership.Passive);
-        //List<Member> members = new ArrayList<>(); // there might be some unnecessary code, ask the teacher.
-        //members.add(member);
         FileReader fileReader = new FileReader(tempDir, new CSVMapper());
         List<Result> results = new ArrayList<>();
         results.add(new Result(
@@ -107,7 +105,7 @@ public class FileReaderTest {
     }
 
     @Test
-    void testLoadResults() throws IOException {
+    void testLoadSingleResults() throws IOException {
         //Arrange
         Files.writeString(tempDir.resolve("results.csv"), "event,Test Testensen,0.1,Backcrawl,true,2007-07-07");
         Member member = new Member("Test Testensen", 1, LocalDate.of(2007, 7, 7), Membership.Passive);
