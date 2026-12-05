@@ -5,7 +5,7 @@ public class Result {
     final private String event;
     final private Member swimmer;
     final private double swimTimeInSeconds;
-    final private SwimDisciplines discipline;
+    final private SwimDiscipline discipline;
     final private boolean isTournament;
     final private LocalDate date;
 
@@ -13,7 +13,7 @@ public class Result {
     public Result (String event,
                    Member swimmer,
                    double time,
-                   SwimDisciplines discipline,
+                   SwimDiscipline discipline,
                    boolean isTournament,
                    LocalDate date){
         this.event = event;
@@ -39,7 +39,7 @@ public class Result {
         return event;
     }
 
-    public SwimDisciplines getDiscipline() {
+    public SwimDiscipline getDiscipline() {
         return discipline;
     }
 

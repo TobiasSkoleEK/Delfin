@@ -1,4 +1,3 @@
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
@@ -67,7 +66,7 @@ public class CSVMapperTest {
         assertEquals("event", result.getEvent());
         assertEquals(member, result.getMember());
         assertEquals(0.1, result.getSwimTimeInSeconds());
-        assertEquals(SwimDisciplines.Backcrawl, result.getDiscipline());
+        assertEquals(SwimDiscipline.Backcrawl, result.getDiscipline());
         assertEquals(true, result.isTournament());
         assertEquals(LocalDate.of(2007, 07, 07), result.getDate());
     }
@@ -85,7 +84,7 @@ public class CSVMapperTest {
                 "event",
                 member,
                 0.1,
-                SwimDisciplines.Backcrawl,
+                SwimDiscipline.Backcrawl,
                 true,
                 LocalDate.of(2007, 07, 07));
 
@@ -96,7 +95,7 @@ public class CSVMapperTest {
         assertEquals("event", result.getEvent());
         assertEquals(member, result.getMember());
         assertEquals(0.1, result.getSwimTimeInSeconds());
-        assertEquals(SwimDisciplines.Backcrawl, result.getDiscipline());
+        assertEquals(SwimDiscipline.Backcrawl, result.getDiscipline());
         assertEquals(true, result.isTournament());
         assertEquals(LocalDate.of(2007, 07, 07), result.getDate());
     }

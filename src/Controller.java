@@ -228,7 +228,7 @@ public class Controller {
     private Team findUnassignedTeam() {
         for (Team team : teamList) {
             if (team.ageGroup == AgeGroup.Unassigned
-                    && team.swimDisciplines == SwimDisciplines.Unassigned) {
+                    && team.swimDiscipline == SwimDiscipline.Unassigned) {
                 return team;
             }
         }

@@ -3,7 +3,6 @@ import org.junit.jupiter.api.Test;
 
 import java.nio.file.Path;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -29,7 +28,7 @@ class ControllerTest {
         youthMember = new Member("Anders Andersen", 1,LocalDate.now().minusYears(16), Membership.Exercise);
         seniorMember = new Member("Biver Andersen", 3,LocalDate.now().minusYears(70), Membership.Exercise);
         staff = new Staff("Paul", 1, "password", PrivilegeLevel.Administrator);
-        team = new Team(AgeGroup.Junior,SwimDisciplines.Crawl,1);
+        team = new Team(AgeGroup.Junior, SwimDiscipline.Crawl,1);
     }
 
     @Test

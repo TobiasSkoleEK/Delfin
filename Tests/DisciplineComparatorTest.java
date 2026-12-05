@@ -11,8 +11,8 @@ public class DisciplineComparatorTest {
     void testSortByDiscipline() {
         //Arrange
         Member member = new Member("Test Testensen", 1, LocalDate.of(2000, 1, 1), Membership.Passive);
-        Result result1 = new Result("Event", member, 30.5, SwimDisciplines.Crawl, true, LocalDate.of(2025, 5, 5));
-        Result result2 = new Result("Event", member, 20.5, SwimDisciplines.Backcrawl, true, LocalDate.of(2025, 5, 10));
+        Result result1 = new Result("Event", member, 30.5, SwimDiscipline.Crawl, true, LocalDate.of(2025, 5, 5));
+        Result result2 = new Result("Event", member, 20.5, SwimDiscipline.Backcrawl, true, LocalDate.of(2025, 5, 10));
 
         //Act
         List<Result> results = new ArrayList<>(List.of(result1, result2));

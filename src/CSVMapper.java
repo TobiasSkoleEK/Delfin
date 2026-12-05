@@ -37,11 +37,11 @@ public class CSVMapper {
         Member member = findMember(tokens[1], memberList);
         double swimtime = Double.parseDouble(tokens[2]);
 
-        SwimDisciplines discipline = switch(tokens[3]) {
-            case "Backcrawl" -> SwimDisciplines.Backcrawl;
-            case "Crawl" -> SwimDisciplines.Crawl;
-            case "Breaststroke" -> SwimDisciplines.Breaststroke;
-            case "Butterfly" -> SwimDisciplines.Butterfly;
+        SwimDiscipline discipline = switch(tokens[3]) {
+            case "Backcrawl" -> SwimDiscipline.Backcrawl;
+            case "Crawl" -> SwimDiscipline.Crawl;
+            case "Breaststroke" -> SwimDiscipline.Breaststroke;
+            case "Butterfly" -> SwimDiscipline.Butterfly;
             default -> throw new IllegalArgumentException(
                     "Unknown membership: " + tokens[3]);
         };
@@ -98,12 +98,12 @@ public class CSVMapper {
                     "Unknown age group: " + tokens[1]);
         };
 
-        SwimDisciplines discipline = switch (tokens[2]) {
-            case "Butterfly"    -> SwimDisciplines.Butterfly;
-            case "Crawl"        -> SwimDisciplines.Crawl;
-            case "Backcrawl"    -> SwimDisciplines.Backcrawl;
-            case "Breaststroke" -> SwimDisciplines.Breaststroke;
-            case "Unassigned"   -> SwimDisciplines.Unassigned;
+        SwimDiscipline discipline = switch (tokens[2]) {
+            case "Butterfly"    -> SwimDiscipline.Butterfly;
+            case "Crawl"        -> SwimDiscipline.Crawl;
+            case "Backcrawl"    -> SwimDiscipline.Backcrawl;
+            case "Breaststroke" -> SwimDiscipline.Breaststroke;
+            case "Unassigned"   -> SwimDiscipline.Unassigned;
             default -> throw new IllegalArgumentException(
                     "Unknown discipline: " + tokens[2]);
         };
@@ -150,7 +150,7 @@ public class CSVMapper {
 
         return team.getId()
                 + delimiter + team.ageGroup
-                + delimiter + team.swimDisciplines
+                + delimiter + team.swimDiscipline
                 + delimiter + memberIDs
                 + delimiter + staffIDs;
     }
