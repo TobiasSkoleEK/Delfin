@@ -5,7 +5,7 @@ import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class TeamClassTest {
+public class TeamTest {
     Team team;
     Member member1;
     Member member2;
