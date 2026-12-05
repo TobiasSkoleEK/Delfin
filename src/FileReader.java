@@ -18,8 +18,8 @@ public class FileReader {
         this.memberPath = dataDir.resolve("members");
         this.resultPath = dataDir.resolve("results");
         this.staffPath = dataDir.resolve("staff");
-        this.tournamentPath = dataDir.resolve("tournament");
-        this.teamPath = dataDir.resolve("team");
+        this.tournamentPath = dataDir.resolve("tournaments");
+        this.teamPath = dataDir.resolve("teams");
         this.mapper = mapper;
     }
 

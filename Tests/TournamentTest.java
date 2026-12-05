@@ -21,9 +21,9 @@ public class TournamentTest {
         member2 = new Member("Ole Andersen", 2,
                 LocalDate.of(2002,02,02), Membership.Exercise);
         result1 = new Result("Event", member1, 40.0,
-                SwimDisciplines.Crawl, true, LocalDate.of(2007, 7, 7));
+                SwimDiscipline.Crawl, true, LocalDate.of(2007, 7, 7));
         result2 = new Result("Event", member2, 120.0,
-                SwimDisciplines.Backcrawl, true, LocalDate.of(2007, 7, 7));
+                SwimDiscipline.Backcrawl, true, LocalDate.of(2007, 7, 7));
     }
 
     @Test

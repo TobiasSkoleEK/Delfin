@@ -20,7 +20,7 @@ class ResultTest {
     @Test
     void getSwimTimeInSeconds() {
         //Arrange
-        Result result = new Result("Club Championship", swimmer, 55.30, SwimDisciplines.Crawl, true, testDate);
+        Result result = new Result("Club Championship", swimmer, 55.30, SwimDiscipline.Crawl, true, testDate);
 
         //Assert
         assertEquals(55.30, result.getSwimTimeInSeconds());
@@ -29,7 +29,7 @@ class ResultTest {
     @Test
     void getMember() {
         //Arrange
-        Result result = new Result("Club Championship", swimmer, 55.30, SwimDisciplines.Crawl, true, testDate);
+        Result result = new Result("Club Championship", swimmer, 55.30, SwimDiscipline.Crawl, true, testDate);
 
         //Assert
         assertNotNull(result.getMember());
@@ -41,7 +41,7 @@ class ResultTest {
     @Test
     void getEvent() {
         //Arrange
-        Result result = new Result("Club Championship", swimmer, 55.30, SwimDisciplines.Crawl, true, testDate);
+        Result result = new Result("Club Championship", swimmer, 55.30, SwimDiscipline.Crawl, true, testDate);
 
         //Arrange
         assertEquals("Club Championship", result.getEventName());
@@ -50,17 +50,17 @@ class ResultTest {
     @Test
     void getDiscipline() {
         //Arrange
-        Result result = new Result("Club Championship", swimmer, 55.30, SwimDisciplines.Crawl, true, testDate);
+        Result result = new Result("Club Championship", swimmer, 55.30, SwimDiscipline.Crawl, true, testDate);
 
         //Assert
-        assertEquals(SwimDisciplines.Crawl, result.getDiscipline());
+        assertEquals(SwimDiscipline.Crawl, result.getDiscipline());
     }
 
     @Test
     void isTournament() {
         //Arrange
-        Result result = new Result("Club Championship", swimmer, 55.30, SwimDisciplines.Crawl, true, testDate);
-        Result result1 = new Result("Training", swimmer, 55.30, SwimDisciplines.Crawl, false, testDate);
+        Result result = new Result("Club Championship", swimmer, 55.30, SwimDiscipline.Crawl, true, testDate);
+        Result result1 = new Result("Training", swimmer, 55.30, SwimDiscipline.Crawl, false, testDate);
 
         //Assert
         assertTrue(result.isTournament());
@@ -70,7 +70,7 @@ class ResultTest {
     @Test
     void testToString() {
         //Arrange
-        Result result = new Result("Club Championship", swimmer, 55.30, SwimDisciplines.Crawl, true, testDate);
+        Result result = new Result("Club Championship", swimmer, 55.30, SwimDiscipline.Crawl, true, testDate);
         String expectedString = "\t Event: Club Championship\t Name: Anders Andersen\t Time in Seconds: 55.3\t Discipline: Crawl";
 
         //Assert
