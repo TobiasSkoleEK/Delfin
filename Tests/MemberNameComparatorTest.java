@@ -15,9 +15,9 @@ public class MemberNameComparatorTest {
                 LocalDate.of(2000, 1, 1), Membership.Passive);
         Member member2 = new Member("Anders Andersen", 2,
                 LocalDate.of(2000, 1, 1), Membership.Passive);
-        Result result1 = new Result("Event", member1, 30.5, SwimDisciplines.Backcrawl,
+        Result result1 = new Result("Event", member1, 30.5, SwimDiscipline.Backcrawl,
                 true, LocalDate.of(2025, 5, 5));
-        Result result2 = new Result("Event", member2, 20.5, SwimDisciplines.Backcrawl,
+        Result result2 = new Result("Event", member2, 20.5, SwimDiscipline.Backcrawl,
                 true, LocalDate.of(2025, 5, 10));
 
         List<Result> results = new ArrayList<>(List.of(result1, result2));

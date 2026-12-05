@@ -3,14 +3,14 @@ import java.util.List;
 
 public class Team {
     AgeGroup ageGroup;
-    SwimDisciplines swimDisciplines;
+    SwimDiscipline swimDiscipline;
     int id;
     List<Member> memberList;
     List<Staff> staffList; // Has a staffList because you can have 1 or more coaches on a team
     List<Result> resultList; // removable
-    public Team(AgeGroup ageGroup, SwimDisciplines swimDisciplines, int id) {
+    public Team(AgeGroup ageGroup, SwimDiscipline swimDiscipline, int id) {
         this.ageGroup = ageGroup;
-        this.swimDisciplines = swimDisciplines;
+        this.swimDiscipline = swimDiscipline;
         this.id = id;
         this.memberList = new ArrayList<>();
         this.staffList = new ArrayList<>();
@@ -19,7 +19,7 @@ public class Team {
 
     public Team(int id) {
         this.ageGroup = AgeGroup.Unassigned;
-        this.swimDisciplines = SwimDisciplines.Unassigned;
+        this.swimDiscipline = SwimDiscipline.Unassigned;
         this.id = id;
         this.memberList = new ArrayList<>();
         this.staffList = new ArrayList<>();
@@ -45,10 +45,10 @@ public class Team {
 
     //Getters
     public String getName() {
-        if (ageGroup == AgeGroup.Unassigned && swimDisciplines == SwimDisciplines.Unassigned) {
+        if (ageGroup == AgeGroup.Unassigned && swimDiscipline == SwimDiscipline.Unassigned) {
             return "Unassigned";
         }
-        return ageGroup + " " + swimDisciplines;
+        return ageGroup + " " + swimDiscipline;
     }
 
     public int getId() {
