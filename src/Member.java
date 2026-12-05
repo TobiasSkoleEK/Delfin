@@ -42,7 +42,7 @@ public class Member {
 
     @Override
     public String toString() {
-        return String.format("%-30s ID: %-10d Age: %-10d Activity: %-10s",
+        return String.format("%-30s ID: %-10d Age: %-10d Membership: %-10s",
                 "Name: " + getName(), getID(), getAge(), getMembership());
     }
 }
