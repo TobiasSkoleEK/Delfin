@@ -182,9 +182,16 @@ public class ConsoleUI {
         IO.println("Member: " + member.getName());
         IO.println("Current membership: " + member.getMembership());
 
-        Membership membership;
+        Membership membership = member.getMembership();
         try {
-            membership = Membership.valueOf(IO.readln("New membership (Passive - Exercise - Tournament): ").trim());
+            String input = IO.readln("Membership (Passive - Exercise - Tournament): ");
+            if (!input.isEmpty()) {
+                for (Membership m : Membership.values()) {
+                    if (m.name().equalsIgnoreCase(input)) {
+                        membership = m;
+                    }
+                }
+            }
         } catch (IllegalArgumentException e) {
             IO.println("\tInvalid membership type.");
             return;
