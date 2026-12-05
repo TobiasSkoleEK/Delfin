@@ -37,4 +37,9 @@ public class Tournament {
     void addResult(Result result){
         tournamentResults.add(result);
     }
+
+    @Override
+    public String toString() {
+        return String.format(name + " - " + date);
+    }
 }
