@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class TestMemberClass {
+public class MemberTest {
 
     Member member1 = new Member("Anders Andersen", 1,LocalDate.now().minusYears(16), Membership.Exercise);
     Member member2 = new Member("Ole Andersen", 2,LocalDate.now().minusYears(19), Membership.Exercise);
