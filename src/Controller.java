@@ -30,6 +30,7 @@ public class Controller {
     // Adders
     void addMember(Member member) {
         memberList.add(member);
+        syncTeamMembership(member);
     }
 
     void addStaff(Staff staff) {
@@ -50,6 +51,12 @@ public class Controller {
 
     // Removers
     void removeMember(Member member) {
+        if (member == null) {
+            return;
+        }
+        for (Team team : teamList) {
+            team.removeMember(member);
+        }
         memberList.remove(member);
     }
 
@@ -93,6 +100,7 @@ public class Controller {
             return false;
         }
         member.setMembership(membership);
+        syncTeamMembership(member);
         return true;
     }
 
@@ -217,6 +225,16 @@ public class Controller {
         throw new IllegalArgumentException("Team not found: " + id);
     }
 
+    private Team findUnassignedTeam() {
+        for (Team team : teamList) {
+            if (team.ageGroup == AgeGroup.Unassigned
+                    && team.swimDisciplines == SwimDisciplines.Unassigned) {
+                return team;
+            }
+        }
+        return null;
+    }
+
     public int findMemberId(String name) {
         for (Member member : memberList) {
             if (member.getName().equals(name)) {
@@ -235,6 +253,34 @@ public class Controller {
             }
         }
         destinationTeam.addMember(memberToMove);
+    }
+
+    public void syncTeamMembership(Member member) {
+        if (member == null) {
+            return;
+        }
+
+        if (member.getMembership() == Membership.Tournament) {
+            if (!isOnAnyTeam(member)) {
+                Team unassigned = findUnassignedTeam();
+                if (unassigned != null) {
+                    unassigned.addMember(member);
+                }
+            }
+        } else {
+            for (Team team : teamList) {
+                team.removeMember(member);
+            }
+        }
+    }
+
+    private boolean isOnAnyTeam(Member member) {
+        for (Team team : teamList) {
+            if (team.getMemberList().contains(member)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     //CSV
@@ -258,7 +304,7 @@ public class Controller {
             fileReader.saveTournaments(tournamentList);
             fileReader.saveTeams(teamList);
         } catch (IOException | RuntimeException e) {
-            IO.println("Kunne ikke indlæse data: " + e.getMessage());
+            IO.println("Failed to read data: " + e.getMessage());
         }
     }
 }
