@@ -2,7 +2,7 @@ import java.time.LocalDate;
 
 public class Result {
 
-    final private String event;
+    final private String eventName;
     final private Member swimmer;
     final private double swimTimeInSeconds;
     final private SwimDisciplines discipline;
@@ -16,7 +16,7 @@ public class Result {
                    SwimDisciplines discipline,
                    boolean isTournament,
                    LocalDate date){
-        this.event = event;
+        this.eventName = event;
         this.swimmer = swimmer;
         this.swimTimeInSeconds = time;
         this.discipline = discipline;
@@ -35,8 +35,8 @@ public class Result {
         return swimmer;
     }
 
-    public String getEvent() {
-        return event;
+    public String getEventName() {
+        return eventName;
     }
 
     public SwimDisciplines getDiscipline() {
@@ -55,7 +55,7 @@ public class Result {
 
     @Override
     public String toString() {
-        return "\t Event: " + getEvent()
+        return "\t Event: " + getEventName()
                 + "\t Name: " + swimmer.getName()
                 + "\t Time in Seconds: " + getSwimTimeInSeconds()
                 + "\t Discipline: " + getDiscipline();
