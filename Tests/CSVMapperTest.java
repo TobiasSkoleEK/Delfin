@@ -1,4 +1,3 @@
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
@@ -64,7 +63,7 @@ public class CSVMapperTest {
         Result result = mapper.csvToResult(line, members);
 
         //Assert
-        assertEquals("event", result.getEvent());
+        assertEquals("event", result.getEventName());
         assertEquals(member, result.getMember());
         assertEquals(0.1, result.getSwimTimeInSeconds());
         assertEquals(SwimDisciplines.Backcrawl, result.getDiscipline());
@@ -93,7 +92,7 @@ public class CSVMapperTest {
         String line = mapper.resultToCsv(result);
 
         //Assert
-        assertEquals("event", result.getEvent());
+        assertEquals("event", result.getEventName());
         assertEquals(member, result.getMember());
         assertEquals(0.1, result.getSwimTimeInSeconds());
         assertEquals(SwimDisciplines.Backcrawl, result.getDiscipline());

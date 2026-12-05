@@ -247,7 +247,7 @@ public class ConsoleUI {
         if (delfin.getDuesList().isEmpty()) {
             IO.println("\tList is empty");
         }
-        for (MemberShipFee fee : delfin.getDuesList()) {
+        for (MembershipFee fee : delfin.getDuesList()) {
             IO.println(fee);
         }
     }
@@ -257,7 +257,7 @@ public class ConsoleUI {
         if (delfin.getOverduePayments().isEmpty()) {
             IO.println("\tList is empty");
         }
-        for (MemberShipFee overduePayment : delfin.getOverduePayments()) {
+        for (MembershipFee overduePayment : delfin.getOverduePayments()) {
             IO.println(overduePayment);
         }
     }
@@ -278,7 +278,7 @@ public class ConsoleUI {
     private void displayCompetition() {
         boolean inDisplayCompetition = true;
         while (inDisplayCompetition && isRunning) {
-            IO.println("/// Team Management ///");
+            IO.println("\n/// Team Management ///");
             IO.println("1. Move Member to new Team");
             IO.println("2. View members");
             IO.println("3. View teams");

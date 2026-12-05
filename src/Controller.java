@@ -6,7 +6,7 @@ import java.util.List;
 public class Controller {
     List<Member> memberList = new ArrayList<Member>();
     List<Staff> staffList = new ArrayList<Staff>();
-    List<MemberShipFee> duesList = new ArrayList<MemberShipFee>();
+    List<MembershipFee> duesList = new ArrayList<MembershipFee>();
     List<Team> teamList = new ArrayList<Team>();
     List<Result> resultList = new ArrayList<Result>();
     List<Tournament> tournamentList = new ArrayList<Tournament>();
@@ -116,7 +116,7 @@ public class Controller {
 
     public Tournament findTournament(String name){
         for (Tournament tournament : tournamentList){
-            if (tournament.getName() == name){
+            if (tournament.getName().equalsIgnoreCase(name.trim())){
                 return tournament;
             }
         }
@@ -130,36 +130,36 @@ public class Controller {
     public void createMemberDues() {
         duesList.clear();
         for (Member member : memberList) {
-            duesList.add(new MemberShipFee(member, true, 0));
+            duesList.add(new MembershipFee(member, true, 0));
         }
     }
 
     // Getters
     //Returns the list of dues
-    public List<MemberShipFee> getDuesList() {
+    public List<MembershipFee> getDuesList() {
         return duesList;
     }
 
     //This functions creates a new list based on the duesList condition isOveDue, then returns only those
     //where it is true giving a list of those who are late.
-    public List<MemberShipFee> getOverduePayments() {
-        return duesList.stream().filter(MemberShipFee::isOverDue).toList();
+    public List<MembershipFee> getOverduePayments() {
+        return duesList.stream().filter(MembershipFee::isOverDue).toList();
     }
 
     //This functions creates a new list based on the duesList condition isPaid, then returns only those
     //where it is true giving a list of those who have not paid.
-    public List<MemberShipFee> getPaid() {
-        return duesList.stream().filter(MemberShipFee::isPaid).toList();
+    public List<MembershipFee> getPaid() {
+        return duesList.stream().filter(MembershipFee::isPaid).toList();
     }
 
     // Setters
     //Cashier can extend dueDates or shorten them for testing
-    public void setFeeDueDate(MemberShipFee member, int Days) {
+    public void setFeeDueDate(MembershipFee member, int Days) {
         member.setDueDate(Days);
     }
 
     //Cashier can change a members status to paid once paid.
-    public void setFeePaid(MemberShipFee member, boolean trueFalse) {
+    public void setFeePaid(MembershipFee member, boolean trueFalse) {
         member.setPaid(trueFalse);
     }
 
@@ -167,7 +167,7 @@ public class Controller {
     //Function to show total amount of expected dues
     public int totalPaid() {
         int total = 0;
-        for (MemberShipFee fee : getPaid()) {
+        for (MembershipFee fee : getPaid()) {
             total += fee.getRate();
         }
         return total;
@@ -176,7 +176,7 @@ public class Controller {
     //Function to show total amount unpaid dues
     public int totalOwed() {
         int total = 0;
-        for (MemberShipFee fee : getOverduePayments()) {
+        for (MembershipFee fee : getOverduePayments()) {
             total += fee.getRate();
         }
         return total;
