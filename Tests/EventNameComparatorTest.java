@@ -6,7 +6,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class EventComparatorTest {
+public class EventNameComparatorTest {
     @Test
     void testSortByEvent() {
         //Arrange
@@ -18,7 +18,7 @@ public class EventComparatorTest {
 
         //Act
 
-        results.sort(new EventComparator());
+        results.sort(new EventNameComparator());
         IO.println(results);
 
         assertEquals(result1, results.get(1));

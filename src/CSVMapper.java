@@ -53,7 +53,7 @@ public class CSVMapper {
     }
 
     public String resultToCsv(Result result) {
-        return result.getEvent()
+        return result.getEventName()
                 + delimiter + result.getMember().getName()
                 + delimiter + result.getSwimTimeInSeconds()
                 + delimiter + result.getDiscipline()

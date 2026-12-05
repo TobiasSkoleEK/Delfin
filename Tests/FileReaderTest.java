@@ -118,7 +118,7 @@ public class FileReaderTest {
 
         //Assert
         assertEquals(1, result.size());
-        assertEquals("event", result.getFirst().getEvent());
+        assertEquals("event", result.getFirst().getEventName());
         assertEquals(member, result.getFirst().getMember());
         assertEquals(0.1, result.getFirst().getSwimTimeInSeconds(), 1e-9);
         assertEquals(SwimDisciplines.Backcrawl, result.getFirst().getDiscipline());

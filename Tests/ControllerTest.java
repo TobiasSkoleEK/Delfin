@@ -3,7 +3,6 @@ import org.junit.jupiter.api.Test;
 
 import java.nio.file.Path;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -153,8 +152,8 @@ class ControllerTest {
         //Arrange
         controller.addMember(seniorMember);
         controller.addMember(youthMember);
-        controller.duesList.add(new MemberShipFee(seniorMember, true, 0));
-        controller.duesList.add(new MemberShipFee(youthMember, true, 0));
+        controller.duesList.add(new MembershipFee(seniorMember, true, 0));
+        controller.duesList.add(new MembershipFee(youthMember, true, 0));
 
 
         //Act
@@ -171,7 +170,7 @@ class ControllerTest {
         controller.createMemberDues();
 
         //Act
-        List<MemberShipFee> dues = controller.getDuesList();
+        List<MembershipFee> dues = controller.getDuesList();
 
         //Assert
         assertEquals(1, dues.size());
@@ -183,7 +182,7 @@ class ControllerTest {
         //Arrange
         controller.addMember(seniorMember);
         controller.createMemberDues();
-        MemberShipFee fee = controller.getDuesList().get(0);
+        MembershipFee fee = controller.getDuesList().get(0);
 
         //Act
         controller.setFeeDueDate(fee, -7);
@@ -199,7 +198,7 @@ class ControllerTest {
         //Arrange
         controller.addMember(seniorMember);
         controller.createMemberDues();
-        MemberShipFee fee = controller.getDuesList().get(0);
+        MembershipFee fee = controller.getDuesList().get(0);
 
         //Act
         controller.setFeePaid(fee, false);
@@ -217,7 +216,7 @@ class ControllerTest {
 
         //Act
         int totalAmount = 0;
-        for (MemberShipFee fee : controller.getDuesList()){
+        for (MembershipFee fee : controller.getDuesList()){
             totalAmount += fee.getRate();
         }
 
@@ -231,7 +230,7 @@ class ControllerTest {
         controller.addMember(seniorMember);
         controller.addMember(youthMember);
         controller.createMemberDues();
-        MemberShipFee fee = controller.getDuesList().get(0);
+        MembershipFee fee = controller.getDuesList().get(0);
 
         //Act
         controller.setFeeDueDate(fee, -7);
@@ -248,12 +247,12 @@ class ControllerTest {
         controller.addMember(seniorMember);
         controller.addMember(youthMember);
         controller.createMemberDues();
-        MemberShipFee fee = controller.getDuesList().get(0);
+        MembershipFee fee = controller.getDuesList().get(0);
 
         //Act
         controller.setFeeDueDate(fee, -7);
         controller.setFeePaid(fee, false);
-        List<MemberShipFee> restance = controller.getOverduePayments();
+        List<MembershipFee> restance = controller.getOverduePayments();
 
         //Assert
         assertEquals(1, restance.size());

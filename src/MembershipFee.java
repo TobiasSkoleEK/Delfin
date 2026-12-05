@@ -1,6 +1,6 @@
 import java.time.LocalDate;
 
-public class MemberShipFee {
+public class MembershipFee {
     private final Member member;
     private final int seniorRate = 1600;
     private final int youthRate = 1000;
@@ -11,7 +11,7 @@ public class MemberShipFee {
     private boolean isOverDue;
     private LocalDate dueDate;
 
-    public MemberShipFee(Member member, boolean paid, int dueDateDays) {
+    public MembershipFee(Member member, boolean paid, int dueDateDays) {
         this.member = member;
         this.rate = calculateRate();
         this.paid = paid;

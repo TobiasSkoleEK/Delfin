@@ -44,7 +44,7 @@ class ResultTest {
         Result result = new Result("Club Championship", swimmer, 55.30, SwimDisciplines.Crawl, true, testDate);
 
         //Arrange
-        assertEquals("Club Championship", result.getEvent());
+        assertEquals("Club Championship", result.getEventName());
     }
 
     @Test
