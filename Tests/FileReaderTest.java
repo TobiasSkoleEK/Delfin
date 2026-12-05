@@ -90,7 +90,7 @@ public class FileReaderTest {
                 "event",
                 member,
                 0.1,
-                SwimDisciplines.Backcrawl,
+                SwimDiscipline.Backcrawl,
                 true,
                 LocalDate.of(2007, 7, 7))
         );
@@ -121,7 +121,7 @@ public class FileReaderTest {
         assertEquals("event", result.getFirst().getEvent());
         assertEquals(member, result.getFirst().getMember());
         assertEquals(0.1, result.getFirst().getSwimTimeInSeconds(), 1e-9);
-        assertEquals(SwimDisciplines.Backcrawl, result.getFirst().getDiscipline());
+        assertEquals(SwimDiscipline.Backcrawl, result.getFirst().getDiscipline());
         assertEquals(true, result.getFirst().isTournament());
         assertEquals(LocalDate.of(2007, 7, 7), result.getFirst().getDate());
     }
@@ -134,8 +134,8 @@ public class FileReaderTest {
         members.add(member);
         FileReader fileReader = new FileReader(tempDir, new CSVMapper());
         List<Result> results = new ArrayList<>();
-        results.add(new Result("event", member, 0.1, SwimDisciplines.Backcrawl, true, LocalDate.of(2007, 7, 7)));
-        results.add(new Result("event", member, 0.2, SwimDisciplines.Crawl, false, LocalDate.of(2007, 7, 8)));
+        results.add(new Result("event", member, 0.1, SwimDiscipline.Backcrawl, true, LocalDate.of(2007, 7, 7)));
+        results.add(new Result("event", member, 0.2, SwimDiscipline.Crawl, false, LocalDate.of(2007, 7, 8)));
 
         //Act
         fileReader.saveResults(results);
@@ -163,8 +163,8 @@ public class FileReaderTest {
 
         //Assert
         assertEquals(2, result.size());
-        assertEquals(SwimDisciplines.Backcrawl, result.getFirst().getDiscipline());
-        assertEquals(SwimDisciplines.Crawl, result.get(1).getDiscipline());
+        assertEquals(SwimDiscipline.Backcrawl, result.getFirst().getDiscipline());
+        assertEquals(SwimDiscipline.Crawl, result.get(1).getDiscipline());
         assertEquals(true, result.getFirst().isTournament());
         assertEquals(false, result.get(1).isTournament());
     }
