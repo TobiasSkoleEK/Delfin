@@ -224,7 +224,7 @@ public class ConsoleUI {
         while (inDisplayFinance && isRunning) {
             IO.println("\n///Finance Menu///");
             IO.println("1. Accounts");
-            IO.println("2. Restance List");
+            IO.println("2. Overdue payments");
             IO.println("3. Reports");
             IO.println("4. Projections");
             if (privilegeLevel == PrivilegeLevel.Administrator) {
@@ -322,26 +322,50 @@ public class ConsoleUI {
     }
 
     private void moveMember() {
-        int memberID = Integer.parseInt(IO.readln("Input Member ID : "));
-        int teamID = Integer.parseInt(IO.readln("Input ID of team member will be moved to : "));
-        delfin.moveTeamMember(memberID, delfin.findTeam(teamID));
+        IO.println("\n/// Move Member ///");
+
+        int memberID;
+        try {
+            memberID = Integer.parseInt(IO.readln("Input Member ID: "));
+        } catch (NumberFormatException e) {
+            IO.println("\tInvalid member ID — must be a number.");
+            return;
+        }
+
+        for (Team team : delfin.getTeamList()) {
+            IO.println("\t" + team);
+        }
+
+        int teamID;
+        try {
+            teamID = Integer.parseInt(IO.readln("Input ID of target team: "));
+        } catch (NumberFormatException e) {
+            IO.println("\tInvalid team ID — must be a number.");
+            return;
+        }
+
+        try {
+            Team destination = delfin.findTeam(teamID);
+            delfin.moveTeamMember(memberID, destination);
+            IO.println("Member " + delfin.findMember(memberID).getName() + " successfully moved to " + destination.getName() + ".");
+        } catch (IllegalArgumentException e) {
+            IO.println("\t" + e.getMessage());
+        }
     }
 
     private void viewCompetitiveMembers() {
         IO.println("\n/// Members ///");
 
-        List<Member> competitiveMembers = new ArrayList<>();
+        boolean anyMembers = false;
         for (Team team : delfin.getTeamList()) {
-            competitiveMembers.addAll(team.getMemberList());
+            for (Member member : team.getMemberList()) {
+                anyMembers = true;
+                IO.println(member + "\tTeam: " + team.getName());
+            }
         }
 
-        if (competitiveMembers.isEmpty()) {
+        if (!anyMembers) {
             IO.println("\tNo members are currently assigned to a team.");
-            return;
-        }
-
-        for (Member member : competitiveMembers) {
-            IO.println(member);
         }
     }
 
@@ -374,7 +398,6 @@ public class ConsoleUI {
 
         if (results.isEmpty()) {
             IO.println("\tNo results on record");
-            displayCompetition();
             return;
         }
 
@@ -407,7 +430,7 @@ public class ConsoleUI {
     }
 
     private void createTournament() {
-        IO.println("\n//Register Torunament//");
+        IO.println("\n//Register Tournament//");
         String name;
         LocalDate date;
 
