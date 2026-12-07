@@ -176,7 +176,7 @@ public class Controller {
         member.setDueDate(Days);
     }
 
-    //Cashier can change a members status to paid once paid.
+    //Cashier can change a members.csv status to paid once paid.
     public void setFeePaid(MembershipFee member, boolean trueFalse) {
         member.setPaid(trueFalse);
     }

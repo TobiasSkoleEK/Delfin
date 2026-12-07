@@ -123,7 +123,7 @@ public class CSVMapper {
 
         Team team = new Team(ageGroup, discipline, id); // f.ex: Junior,Crawl,2,,
 
-        //members
+        //members.csv
         if (tokens.length > 3 && !tokens[3].isBlank()) {
             for (String memberID : tokens[3].split(";")) {
                 Member member = findMemberById(Integer.parseInt(memberID.trim()), memberList);
@@ -132,7 +132,7 @@ public class CSVMapper {
                 }
             }
         }
-        //staff
+        //staff.csv
         if (tokens.length > 4 && !tokens[4].isBlank()) {
             for (String staffID : tokens[4].split(";")) {
                 Staff staff = findStaffById(Integer.parseInt(staffID.trim()), staffList);

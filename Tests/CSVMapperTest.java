@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class CSVMapperTest {
     CSVMapper mapper = new CSVMapper();
 
-    //Test af members
+    //Test af members.csv
     @Test
     void testCsvToMember() {
         // Arrange
@@ -45,7 +45,7 @@ public class CSVMapperTest {
         assertEquals(Membership.Passive, member.getMembership());
     }
 
-    //Test af results
+    //Test af results.csv
     @Test
     void testCsvToResult() {
         //Arrange
