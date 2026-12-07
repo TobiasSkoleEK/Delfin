@@ -400,7 +400,7 @@ public class ConsoleUI {
         IO.println("//Add Result//");
 
         String eventName = IO.readln("Event name: ");
-        int memberId = Integer.parseInt(IO.readln("Member id:"));
+        int memberId = Integer.parseInt(IO.readln("Member id: "));
         Member member = delfin.findMember(memberId);
         double swimTime = Double.parseDouble(IO.readln("Swim time: "));
         String swimDiscipline = IO.readln("Swim discipline: ");
@@ -433,7 +433,7 @@ public class ConsoleUI {
 
     private void removeResult(){
         IO.println("\n///Remove Result///");
-        int memberId = Integer.parseInt(IO.readln("Member id:"));
+        int memberId = Integer.parseInt(IO.readln("Member id: "));
         Member member = delfin.findMember(memberId);
 
         double swimTime = Double.parseDouble(IO.readln("Swim time: "));
@@ -448,7 +448,17 @@ public class ConsoleUI {
             return;
         }
 
-        Result result = delfin.findResult(member, swimTime, date);
+        String swimDiscipline = IO.readln("Swim discipline: ");
+
+        SwimDiscipline discipline;
+        try {
+            discipline = SwimDiscipline.valueOf(swimDiscipline);
+        } catch (IllegalArgumentException e){
+            IO.println("Error: Invalid swim discipline");
+            return;
+        }
+
+        Result result = delfin.findResult(member, swimTime, date, discipline);
         delfin.removeResult(result);
     }
 

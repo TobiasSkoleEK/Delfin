@@ -127,9 +127,9 @@ public class Controller {
         throw new IllegalArgumentException("Tournament name not found: " + name);
     }
 
-    public Result findResult(Member member, double time, LocalDate date){
+    public Result findResult(Member member, double time, LocalDate date, SwimDiscipline swimDiscipline){
         for (Result result : resultList){
-            if (result.getMember().getID() == member.getID() && Math.abs(result.getSwimTimeInSeconds() - time) < 0.001 && result.getDate().equals(date));{
+            if ((result.getMember().getID() == member.getID()) && (Math.abs(result.getSwimTimeInSeconds() - time) < 0.001) && (result.getDate().equals(date)) && (result.getDiscipline() == swimDiscipline)){
                 return result;
             }
         }
