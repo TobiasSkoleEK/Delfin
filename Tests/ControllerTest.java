@@ -356,4 +356,25 @@ class ControllerTest {
         assertFalse(paid.contains(fee2));
     }
 
+    @Test
+    void totalExpected() {
+        // Arrange
+        controller.addMember(youthMember);
+        controller.addMember(seniorMember);
+        controller.createMemberDues();
+
+        MembershipFee fee1 = controller.getDuesList().get(0);
+        MembershipFee fee2 = controller.getDuesList().get(1);
+
+        controller.setFeePaid(fee1, true);
+        controller.setFeeDueDate(fee2, -7);
+        controller.setFeePaid(fee2, false);
+
+        // Act
+        int expected = controller.totalPaid() + controller.totalOwed();
+
+        // Assert
+        assertEquals(expected, controller.totalExpected());
+    }
+
 }
