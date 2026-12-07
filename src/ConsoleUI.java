@@ -1,15 +1,16 @@
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
 import java.util.List;
 
 public class ConsoleUI {
     private Controller delfin;
     private ResultTimeComparator resultTimeComparator;
+    private MemberNameComparator memberNameComparator;
 
     public ConsoleUI(Controller controller) {
         this.delfin = controller;
         this.resultTimeComparator = new ResultTimeComparator();
+        this.memberNameComparator = new MemberNameComparator();
     }
 
     boolean isRunning = true;
@@ -44,7 +45,6 @@ public class ConsoleUI {
     }
 
     // Menu Methods //
-
     private Staff menuLogin() {
         String username = IO.readln("Input username: ").trim();
         Staff staff = delfin.findStaffByName(username);
@@ -64,7 +64,6 @@ public class ConsoleUI {
     }
 
     // Main Menu
-
     private void displayMain() {
         IO.println("\n///Delphin Admin System///");
         IO.println("1. Members");
@@ -78,11 +77,10 @@ public class ConsoleUI {
             case "3" -> displayCompetition();
             case "e" -> exit();
         }
-
     }
 
     // Admin Menus //
-
+    //region
     private void displayMember() {
         IO.println("\n///Members");
         IO.println("1. View members");
@@ -111,6 +109,7 @@ public class ConsoleUI {
     private void viewMembers() {
         IO.println("\n//Member List//");
         List<Member> members = delfin.getMembers();
+        members.sort(memberNameComparator);
 
         if (members.isEmpty()) {
             IO.println("\tNo current members");
@@ -216,10 +215,10 @@ public class ConsoleUI {
 
         Member member = delfin.findMember(id);
         delfin.removeMember(member);
-    }
+    } //endregion
 
     // Cashier Menus //
-
+    //region
     private void displayFinance() {
         boolean inDisplayFinance = true;
         while (inDisplayFinance && isRunning) {
@@ -315,10 +314,10 @@ public class ConsoleUI {
 
         delfin.setFeePaid(fee, true);
         IO.println("Payment for " + fee.getName() + " (" + fee.getRate() + " kr.) marked as paid.");
-    }
+    } //endregion
 
     // Trainer Menus //
-
+    //region
     private void displayCompetition() {
         boolean inDisplayCompetition = true;
         while (inDisplayCompetition && isRunning) {
@@ -558,20 +557,20 @@ public class ConsoleUI {
     }
 
     private void removeTournament(){
-            IO.println("\n///Remove Tournament///");
-            String name;
+        IO.println("\n///Remove Tournament///");
+        String name;
 
-            // Name
-            try {
-                 name = IO.readln("Name: ");
-            } catch (NumberFormatException e) {
-                IO.println("\tInvalid ID — must be a number.");
-                return;
-            }
-
-            Tournament tournament = delfin.findTournament(name);
-            delfin.removeTournament(tournament);
+        // Name
+        try {
+            name = IO.readln("Name: ");
+        } catch (NumberFormatException e) {
+            IO.println("\tInvalid ID — must be a number.");
+            return;
         }
+
+        Tournament tournament = delfin.findTournament(name);
+        delfin.removeTournament(tournament);
+    } //endregion
 
     private String input() {
         return IO.readln("Input: ").toLowerCase().trim();
