@@ -291,9 +291,11 @@ public class ConsoleUI {
             IO.println("3. View teams");
             IO.println("4. View team from list");
             IO.println("5. View results");
-            IO.println("6. View tournaments");
-            IO.println("7. Register tournament");
-            IO.println("8. Unregister tournament");
+            IO.println("6. Register result");
+            IO.println("7. Unregister result");
+            IO.println("8. View tournaments");
+            IO.println("9. Register tournament");
+            IO.println("10. Unregister tournament");
             if (privilegeLevel == PrivilegeLevel.Administrator) {
                 IO.println("b. Back");
             }
@@ -305,9 +307,11 @@ public class ConsoleUI {
                 case "3" -> viewTeams(0);
                 case "4" -> viewTeams(1);
                 case "5" -> viewResults();
-                case "6" -> viewTournaments();
-                case "7" -> createTournament();
-                case "8" -> removeTournament();
+                case "6" -> addResult();
+                case "7" -> removeResult();
+                case "8" -> viewTournaments();
+                case "9" -> createTournament();
+                case "10" -> removeTournament();
                 case "b" -> {
                     if (privilegeLevel == PrivilegeLevel.Administrator) {
                         inDisplayCompetition = false;
