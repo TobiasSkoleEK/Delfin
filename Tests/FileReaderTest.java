@@ -168,4 +168,25 @@ public class FileReaderTest {
         assertEquals(true, result.getFirst().isTournament());
         assertEquals(false, result.get(1).isTournament());
     }
+
+    @Test
+    void testLoadMembershipFee() throws IOException{
+        //Arrange
+        Files.writeString(tempDir.resolve("membershipFees.csv"), "1,true,2026-12-12\n" + "2,false,2026-12-12");
+        Member member = new Member("Per Persen", 1, LocalDate.of(2007, 7, 7), Membership.Passive);
+        Member member1 = new Member("Seb Sebsen", 2, LocalDate.of(2007, 7, 8), Membership.Exercise);
+        List<Member> members = new ArrayList<>();
+        members.add(member);
+        members.add(member1);
+        FileReader fileReader = new FileReader(tempDir, new CSVMapper());
+
+        //Act
+        List<MembershipFee> membershipFees = fileReader.loadMembershipFees(members);
+
+        //Assert
+        assertEquals(true, membershipFees.get(0).isPaid());
+        assertEquals(false, membershipFees.get(1).isOverdue());
+    }
+
+
 }

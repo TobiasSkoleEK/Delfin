@@ -217,6 +217,7 @@ class ControllerTest {
         //Act
         int totalAmount = 0;
         for (MembershipFee fee : controller.getDuesList()){
+            controller.setFeePaid(fee, true);
             totalAmount += fee.getRate();
         }
 
@@ -301,8 +302,9 @@ class ControllerTest {
     void moveTeamMember(){
         //Arrange
         controller.addMember(youthMember);
-        controller.teamList.add(originTeam);
-        controller.teamList.add(destinationTeam);
+        originTeam = new Team(AgeGroup.Junior, SwimDiscipline.Crawl,1);
+        destinationTeam = new Team(AgeGroup.Junior, SwimDiscipline.Crawl, 1);
+        controller.addTeams(originTeam, destinationTeam);
         controller.addTeamMember(originTeam, youthMember);
 
         //Act

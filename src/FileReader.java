@@ -16,12 +16,12 @@ public class FileReader {
     private final Path tournamentPath;
 
     public FileReader(Path dataDir, CSVMapper mapper) {
-        this.memberPath = dataDir.resolve("members");
-        this.membershipFeePath = dataDir.resolve("membershipFees");
-        this.resultPath = dataDir.resolve("results");
-        this.staffPath = dataDir.resolve("staff");
-        this.tournamentPath = dataDir.resolve("tournaments");
-        this.teamPath = dataDir.resolve("teams");
+        this.memberPath = dataDir.resolve("members.csv");
+        this.membershipFeePath = dataDir.resolve("membershipFees.csv");
+        this.resultPath = dataDir.resolve("results.csv");
+        this.staffPath = dataDir.resolve("staff.csv");
+        this.tournamentPath = dataDir.resolve("tournaments.csv");
+        this.teamPath = dataDir.resolve("teams.csv");
         this.mapper = mapper;
     }
 
