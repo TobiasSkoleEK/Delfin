@@ -1,4 +1,5 @@
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Objects;
 
@@ -33,9 +34,32 @@ public class CSVMapper {
     // MembershipFee
     public MembershipFee csvToMembershipFee(String line, List<Member> memberList) {
         String[] tokens = line.split(delimiter, -1);
-        Member member = findMemberById(Integer.parseInt(tokens[0].trim()), memberList);
-        boolean isPaid = Boolean.parseBoolean(tokens[1]);
-        LocalDate dueDate = LocalDate.parse(tokens[2]);
+
+        if (tokens.length < 3) {
+            throw new IllegalArgumentException("Malformed membership fee row: " + line);
+        }
+
+        int memberId;
+        try {
+            memberId = Integer.parseInt(tokens[0].trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Invalid member ID in fee row: " + line, e);
+        }
+
+        Member member = findMemberById(memberId, memberList);
+        if (member == null) {
+            throw new IllegalArgumentException(
+                    "No member with ID " + memberId + " for fee row: " + line);
+        }
+
+        boolean isPaid = Boolean.parseBoolean(tokens[1].trim());
+        LocalDate dueDate;
+        try {
+            dueDate = LocalDate.parse(tokens[2].trim());
+        } catch (DateTimeParseException e) {
+            throw new IllegalArgumentException("Invalid due date in fee row: " + line, e);
+        }
+
         return new MembershipFee(member, isPaid, dueDate);
     }
 
