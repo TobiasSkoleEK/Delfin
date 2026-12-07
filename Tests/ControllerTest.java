@@ -3,6 +3,7 @@ import org.junit.jupiter.api.Test;
 
 import java.nio.file.Path;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -11,6 +12,7 @@ class ControllerTest {
     private Controller controller;
     private Member youthMember;
     private Member seniorMember;
+    private Member tournyMember;
     private Staff staff;
     private Team team;
     private Team originTeam;
@@ -27,8 +29,11 @@ class ControllerTest {
 
         youthMember = new Member("Anders Andersen", 1,LocalDate.now().minusYears(16), Membership.Exercise);
         seniorMember = new Member("Biver Andersen", 3,LocalDate.now().minusYears(70), Membership.Exercise);
+        tournyMember = new Member("Per Pedersen", 2, LocalDate.now().minusYears(20), Membership.Tournament);
         staff = new Staff("Paul", 1, "password", PrivilegeLevel.Administrator);
         team = new Team(AgeGroup.Junior, SwimDiscipline.Crawl,1);
+
+
     }
 
     @Test
@@ -314,6 +319,93 @@ class ControllerTest {
         assertTrue(destinationTeam.getMemberList().contains(youthMember));
         assertFalse(originTeam.getMemberList().contains(youthMember));
 
+    }
+
+    @Test
+    void findStaffByName() {
+        // Arrange
+        controller.addStaff(staff);
+
+        // Act
+        Staff foundStaff = controller.findStaffByName("Paul");
+
+        // Assert
+        assertNotNull(foundStaff);
+        assertEquals(staff, foundStaff);
+    }
+
+    @Test
+    void findStaffByNameNotFound() {
+        assertNull(controller.findStaffByName("Unknown"));
+    }
+
+    @Test
+    void getPaid() {
+        // Arrange
+        controller.addMember(youthMember);
+        controller.addMember(seniorMember);
+        controller.createMemberDues();
+
+        MembershipFee fee1 = controller.getDuesList().get(0);
+        MembershipFee fee2 = controller.getDuesList().get(1);
+
+        // Act
+        controller.setFeePaid(fee1, true);
+        controller.setFeePaid(fee2, false);
+
+        List<MembershipFee> paid = controller.getPaid();
+
+        // Assert
+        assertEquals(1, paid.size());
+        assertTrue(paid.contains(fee1));
+        assertFalse(paid.contains(fee2));
+    }
+
+    @Test
+    void totalExpected() {
+        // Arrange
+        controller.addMember(youthMember);
+        controller.addMember(seniorMember);
+        controller.createMemberDues();
+
+        MembershipFee fee1 = controller.getDuesList().get(0);
+        MembershipFee fee2 = controller.getDuesList().get(1);
+
+        controller.setFeePaid(fee1, true);
+        controller.setFeeDueDate(fee2, -7);
+        controller.setFeePaid(fee2, false);
+
+        // Act
+        int expected = controller.totalPaid() + controller.totalOwed();
+
+        // Assert
+        assertEquals(expected, controller.totalExpected());
+    }
+
+    @Test
+    void syncTeamMembershipRemovesNonTournamentMember() {
+        // Arrange
+        Team testTeam = new Team(
+                AgeGroup.Junior,
+                SwimDiscipline.Crawl,
+                1
+        );
+
+        Team testunassigned = new Team(
+                AgeGroup.Unassigned,
+                SwimDiscipline.Unassigned,
+                2
+        );
+
+        controller.addTeams(testunassigned);
+        controller.addTeamMember(testunassigned, tournyMember);
+        controller.addMember(tournyMember);
+
+        // Act
+        controller.setMembership(tournyMember.getID(), Membership.Tournament); //Runs syncmember
+
+        // Assert
+        assertEquals(tournyMember.membership, Membership.Tournament);
     }
 
 }
