@@ -29,7 +29,7 @@ public class FileReaderTest {
 
         //Act
         fileReader.saveMembers(members);
-        List<String> result = Files.readAllLines(tempDir.resolve("members.csv"));
+        List<String> result = Files.readAllLines(tempDir.resolve("members.csv.csv"));
 
         //Assert
         assertEquals(1, result.size());
@@ -39,7 +39,7 @@ public class FileReaderTest {
     @Test
     void testLoadSingleMembers() throws IOException {
         //Arrange
-        Files.writeString(tempDir.resolve("members.csv"), "Test Testensen,1,2007-07-07,Passive");
+        Files.writeString(tempDir.resolve("members.csv.csv"), "Test Testensen,1,2007-07-07,Passive");
         FileReader fileReader = new FileReader(tempDir, new CSVMapper());
 
         //Act
@@ -71,7 +71,7 @@ public class FileReaderTest {
 
         //Act
         fileReader.saveMembers(members);
-        List<String> result = Files.readAllLines(tempDir.resolve("members.csv"));
+        List<String> result = Files.readAllLines(tempDir.resolve("members.csv.csv"));
 
         //Assert
         assertEquals(2, result.size());
@@ -79,7 +79,7 @@ public class FileReaderTest {
         assertEquals("Test Testensen2,2,2008-08-08,Exercise", result.get(1));
     }
 
-    //test af results
+    //test af results.csv
     @Test
     void testSaveSingleResults() throws IOException {
         //Arrange
@@ -97,7 +97,7 @@ public class FileReaderTest {
 
         //Act
         fileReader.saveResults(results);
-        List<String> result = Files.readAllLines(tempDir.resolve("results.csv"));
+        List<String> result = Files.readAllLines(tempDir.resolve("results.csv.csv"));
 
         //Assert
         assertEquals(1, result.size());
@@ -107,7 +107,7 @@ public class FileReaderTest {
     @Test
     void testLoadSingleResults() throws IOException {
         //Arrange
-        Files.writeString(tempDir.resolve("results.csv"), "event,Test Testensen,0.1,Backcrawl,true,2007-07-07");
+        Files.writeString(tempDir.resolve("results.csv.csv"), "event,Test Testensen,0.1,Backcrawl,true,2007-07-07");
         Member member = new Member("Test Testensen", 1, LocalDate.of(2007, 7, 7), Membership.Passive);
         List<Member> members = new ArrayList<>();
         members.add(member);
@@ -139,7 +139,7 @@ public class FileReaderTest {
 
         //Act
         fileReader.saveResults(results);
-        List<String> result = Files.readAllLines(tempDir.resolve("results.csv"));
+        List<String> result = Files.readAllLines(tempDir.resolve("results.csv.csv"));
 
         //Assert
         assertEquals(2, result.size());
@@ -150,7 +150,7 @@ public class FileReaderTest {
     @Test
     void testLoadMultipleResults() throws IOException {
         //Arrange
-        Files.writeString(tempDir.resolve("results.csv"),
+        Files.writeString(tempDir.resolve("results.csv.csv"),
                 "event,Test Testensen,0.1,Backcrawl,true,2007-07-07\n"
                         + "event,Test Testensen,0.2,Crawl,false,2007-07-08");
         Member member = new Member("Test Testensen", 1, LocalDate.of(2007, 7, 7), Membership.Passive);
@@ -172,7 +172,7 @@ public class FileReaderTest {
     @Test
     void testLoadMembershipFee() throws IOException{
         //Arrange
-        Files.writeString(tempDir.resolve("membershipFees.csv"), "1,true,2026-12-12\n" + "2,false,2026-12-12");
+        Files.writeString(tempDir.resolve("membershipFees.csv.csv"), "1,true,2026-12-12\n" + "2,false,2026-12-12");
         Member member = new Member("Per Persen", 1, LocalDate.of(2007, 7, 7), Membership.Passive);
         Member member1 = new Member("Seb Sebsen", 2, LocalDate.of(2007, 7, 8), Membership.Exercise);
         List<Member> members = new ArrayList<>();
@@ -202,7 +202,7 @@ public class FileReaderTest {
 
         //Act
         fileReader.saveMembershipFees(membershipFees);
-        List<String> result = Files.readAllLines(tempDir.resolve("membershipFees.csv"));
+        List<String> result = Files.readAllLines(tempDir.resolve("membershipFees.csv.csv"));
 
         //Assert
         assertEquals(2, result.size());
@@ -213,7 +213,7 @@ public class FileReaderTest {
     @Test
     void testLoadStaff() throws IOException{
         //Arrange
-        Files.writeString(tempDir.resolve("staff.csv"), "Test Testensen,1,password,Administrator");
+        Files.writeString(tempDir.resolve("staff.csv.csv"), "Test Testensen,1,password,Administrator");
         FileReader fileReader = new FileReader(tempDir, new CSVMapper());
 
         //Act
@@ -237,7 +237,7 @@ public class FileReaderTest {
 
         //Act
         fileReader.saveStaffs(staffList);
-        List<String> result = Files.readAllLines(tempDir.resolve("staff.csv"));
+        List<String> result = Files.readAllLines(tempDir.resolve("staff.csv.csv"));
 
         //Assert
         assertEquals(1, result.size());
@@ -247,7 +247,7 @@ public class FileReaderTest {
     @Test
     void testLoadTeams() throws IOException {
         //Arrange
-        Files.writeString(tempDir.resolve("teams.csv"), "1,Junior,Crawl,1;2,1");
+        Files.writeString(tempDir.resolve("teams.csv.csv"), "1,Junior,Crawl,1;2,1");
         FileReader fileReader = new FileReader(tempDir, new CSVMapper());
         Staff staff = new Staff("Paul paulsen", 1, "password", PrivilegeLevel.Administrator);
         Member member = new Member("Test Testensen", 1, LocalDate.of(2007, 7, 7), Membership.Passive);
@@ -281,7 +281,7 @@ public class FileReaderTest {
 
         //Act
         fileReader.saveTeams((List.of(team)));
-        List<String> result = Files.readAllLines(tempDir.resolve("teams.csv"));
+        List<String> result = Files.readAllLines(tempDir.resolve("teams.csv.csv"));
 
         //Assert
         assertEquals(1, result.size());

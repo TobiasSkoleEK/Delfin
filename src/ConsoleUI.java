@@ -49,7 +49,7 @@ public class ConsoleUI {
         String username = IO.readln("Input username: ").trim();
         Staff staff = delfin.findStaffByName(username);
         if (staff == null) {
-            IO.println("\tNo staff-member with name " + username + " found.");
+            IO.println("\tNo staff.csv-member with name " + username + " found.");
             return null;
         }
 
@@ -85,7 +85,7 @@ public class ConsoleUI {
 
     private void displayMember() {
         IO.println("\n///Members");
-        IO.println("1. View members");
+        IO.println("1. View members.csv");
         IO.println("2. Add member");
         IO.println("3. Edit membership");
         IO.println("4. Remove member");
@@ -113,7 +113,7 @@ public class ConsoleUI {
         List<Member> members = delfin.getMembers();
 
         if (members.isEmpty()) {
-            IO.println("\tNo current members");
+            IO.println("\tNo current members.csv");
             return;
         }
 
@@ -324,13 +324,13 @@ public class ConsoleUI {
         while (inDisplayCompetition && isRunning) {
             IO.println("\n/// Team Management ///");
             IO.println("1. Move Member to new Team");
-            IO.println("2. View members");
-            IO.println("3. View teams");
+            IO.println("2. View members.csv");
+            IO.println("3. View teams.csv");
             IO.println("4. View team from list");
-            IO.println("5. View results");
+            IO.println("5. View results.csv");
             IO.println("6. Register result");
             IO.println("7. Unregister result");
-            IO.println("8. View tournaments");
+            IO.println("8. View tournaments.csv");
             IO.println("9. Register tournament");
             IO.println("10. Unregister tournament");
             if (privilegeLevel == PrivilegeLevel.Administrator) {
@@ -406,7 +406,7 @@ public class ConsoleUI {
         }
 
         if (!anyMembers) {
-            IO.println("\tNo members are currently assigned to a team.");
+            IO.println("\tNo members.csv are currently assigned to a team.");
         }
     }
 
@@ -422,7 +422,7 @@ public class ConsoleUI {
             IO.println(team + ":");
 
             if (team.getMemberList().isEmpty()) {
-                IO.println("\tNo current members");
+                IO.println("\tNo current members.csv");
                 return;
             }
 
@@ -438,7 +438,7 @@ public class ConsoleUI {
         List<Result> topResults = results;
 
         if (results.isEmpty()) {
-            IO.println("\tNo results on record");
+            IO.println("\tNo results.csv on record");
             return;
         }
 

@@ -9,7 +9,7 @@ public class Result {
     final private boolean isTournament;
     final private LocalDate date;
 
-    // for training results set isTournament to FALSE.
+    // for training results.csv set isTournament to FALSE.
     public Result (String event,
                    Member swimmer,
                    double time,
