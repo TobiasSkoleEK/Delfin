@@ -291,9 +291,11 @@ public class ConsoleUI {
             IO.println("3. View teams");
             IO.println("4. View team from list");
             IO.println("5. View results");
-            IO.println("6. View tournaments");
-            IO.println("7. Register tournament");
-            IO.println("8. Unregister tournament");
+            IO.println("6. Register result");
+            IO.println("7. Unregister result");
+            IO.println("8. View tournaments");
+            IO.println("9. Register tournament");
+            IO.println("10. Unregister tournament");
             if (privilegeLevel == PrivilegeLevel.Administrator) {
                 IO.println("b. Back");
             }
@@ -305,9 +307,11 @@ public class ConsoleUI {
                 case "3" -> viewTeams(0);
                 case "4" -> viewTeams(1);
                 case "5" -> viewResults();
-                case "6" -> viewTournaments();
-                case "7" -> createTournament();
-                case "8" -> removeTournament();
+                case "6" -> addResult();
+                case "7" -> removeResult();
+                case "8" -> viewTournaments();
+                case "9" -> createTournament();
+                case "10" -> removeTournament();
                 case "b" -> {
                     if (privilegeLevel == PrivilegeLevel.Administrator) {
                         inDisplayCompetition = false;
@@ -415,6 +419,72 @@ public class ConsoleUI {
         }
     }
 
+    private void addResult(){
+        IO.println("//Add Result//");
+
+        String eventName = IO.readln("Event name: ");
+        int memberId = Integer.parseInt(IO.readln("Member id: "));
+        Member member = delfin.findMember(memberId);
+        double swimTime = Double.parseDouble(IO.readln("Swim time: "));
+        String swimDiscipline = IO.readln("Swim discipline: ");
+
+        SwimDiscipline discipline;
+        try {
+           discipline = SwimDiscipline.valueOf(swimDiscipline);
+        } catch (IllegalArgumentException e){
+            IO.println("Error: Invalid swim discipline");
+            return;
+        }
+
+        String input = IO.readln("Is this a tournament? (y/n): ").trim().toLowerCase();
+        boolean isTournament = input.equals("y") || input.equals("yes");
+
+        LocalDate date;
+
+        try {
+            String dateInput = IO.readln("Date: ").trim();
+            dateInput = dateInput.replaceAll("\\D+", "-");  // \d = digit, \D non-digit
+            date = LocalDate.parse(dateInput);
+        } catch (DateTimeParseException e) {
+            IO.println("\tInvalid date — Use format yyyy-mm-dd");
+            return;
+        }
+
+        Result result = new Result(eventName, member, swimTime, discipline, isTournament, date);
+        delfin.addResult(result);
+    }
+
+    private void removeResult(){
+        IO.println("\n///Remove Result///");
+        int memberId = Integer.parseInt(IO.readln("Member id: "));
+        Member member = delfin.findMember(memberId);
+
+        double swimTime = Double.parseDouble(IO.readln("Swim time: "));
+
+        LocalDate date;
+        try {
+            String dateInput = IO.readln("Date: ").trim();
+            dateInput = dateInput.replaceAll("\\D+", "-");  // \d = digit, \D non-digit
+            date = LocalDate.parse(dateInput);
+        } catch (DateTimeParseException e) {
+            IO.println("\tInvalid date — Use format yyyy-mm-dd");
+            return;
+        }
+
+        String swimDiscipline = IO.readln("Swim discipline: ");
+
+        SwimDiscipline discipline;
+        try {
+            discipline = SwimDiscipline.valueOf(swimDiscipline);
+        } catch (IllegalArgumentException e){
+            IO.println("Error: Invalid swim discipline");
+            return;
+        }
+
+        Result result = delfin.findResult(member, swimTime, date, discipline);
+        delfin.removeResult(result);
+    }
+
     private void viewTournaments() {
         List<Tournament> tournaments = delfin.getTournamentList();
 
@@ -436,7 +506,6 @@ public class ConsoleUI {
 
         name = IO.readln("Tournament name: ");
 
-        // Birthdate
         try {
             String input = IO.readln("Tournament date: ").trim();
             input = input.replaceAll("\\D+", "-");  // \d = digit, \D non-digit
