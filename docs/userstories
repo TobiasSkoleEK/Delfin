@@ -1,0 +1,116 @@
+# UserStories
+
+Userstories:
+
+Story 1:
+Som klubejer vil jeg gerne kunne sætte træner på et hold, så jeg kan administrere deres tid.
+Accept: 
+Klubejeren skal kunne sætte en træner på et hold, så den træner kun har adgang til den information til deres hold.
+Completion: 
+This was not completed on time, as it didn't align with our structure for setting up the teams.
+
+Story 2:
+Som træner vil jeg gerne kunne se listen af konkurencesvømmere og deres hold/træner/statistikker
+Accept:
+Kunne se en liste af konkurrencesvømmer medlemmer.
+Kunne se hvert medlems information.
+Kunne sortere listen af konkurrencsvømmer medlemmer efter behov.
+Completion:
+Complete, can sort by swimtime.
+
+Story 3:
+Som træner vil jeg gerne kunne se listen af mine hold og deres statistikker
+Accept:
+Kunne se en liste kun af trænerens hold.
+Kunne se holdets statistikker.
+Kunne se individuelle medlemmers specifikke data.
+Completion:
+Complete.
+
+Story 4: 
+Som træner vil jeg gerne kunne se- og registrere mine medlemmer til konkurrencer
+Accept:
+Kunne se en liste over kommende events.
+Kunne tilføje medlemmer til konkurrencer.
+Give en fejlmeddelelse hvis ikke en konkurrence svømmer.
+Skal give en fejlmeddelelse hvis der ikke er flere åbne pladser.
+Completion:
+Complete, error messages not nessesary in our structure as non competitive members are invalid for moving to events.
+
+Story 5:
+Kasseren vil kunne se i systemet, en oversigt over hvem der er i restance, så man kan opkræve penge.
+Accept:
+Medlemmer som skylder penge skal opkræves hvis de er i restance.
+Completion:
+Complete
+
+Story 6:
+Som kasser vil jeg gerne kunne opkræve kontingent baseret på alder, så jeg kan se hvor meget medlemmer skal betale.
+Accept:
+En bruger er medlem når de har betalt og opgivet der alder, så vi kan give dem de korrekte medlemskab og eventuelle rabatter.
+Kontingent rate udregnes efter alder og type;
+IF passive
+rate = 500
+else IF alder < 18
+rate  = 1000
+else IF alder 18-59
+rate = 1600
+else IF alder >=60
+rate = 1200
+Completion: 
+Complete
+
+Story 7:
+Som kasser vil jeg gerne kunne se hvor meget klubben får indbetalt så man kan danne sig et overblik.
+Accept:
+kasseren skal kunne se hvor meget klubben kan forvente få indbetalt i kontingent.
+Completion:
+Complete
+
+Story 8:
+Som kasser vil jeg gerne kunne taksere medlemmer for passivt medlemskab, så de kan blive takseret årligt.
+Accept:
+Når de har passivt medlemskab skal de have en faktura.
+Completion: 
+Complete
+
+Story 9:
+som klubejer vil jeg kunne flytte medlemmer til en liste af svømme typer, så de kan administreres af træneren
+Accept:
+Klubejeren skal kunne sætte bruger på en liste af svømmediscipliner de skal være følgende:
+butterfly, crawl, backcrawl, breaststroke,
+desuden også indeles i junior og senior
+altså 8 hold.
+Completion:
+Complete
+
+Story 10
+som klubejer vil jeg kunne oprette et nyt medlem, så det kan bruges i systemet
+Accept:
+Klubejer skal kunne oprette nye medlemmer, medlemmer skal have et navn, oprettelses dato som laves automatisk, automatisk få et ID nummer, aktivitetsform PASSIV, KONKURRENCE, MOTIONIST.
+Når klubejeren opretter et medlem skald det nye medlem automatisk have en kontingent klasse.
+Completion:
+Complete
+
+Story 11
+som klubejer/kasser vil jeg gerne lave kontingent betinget af alder, så jeg kan give rabat.
+Accept:
+Der skal være en kontingent klasse der indeholder, medlem, kontingent rate, duedate, isoverdue,
+Completion:
+Complete
+
+Story 12
+Som træner vil jeg gerne kunne flytte medlemmer til andre hold
+Accept:
+Kunne se en liste af konkurrencesvømmer medlemmer.
+Kunne flytte konkurrencesvømmer medlemmer fra et hold til et andet.
+At forsøge at flytte ikke-konkurrencesvømmer medlemmer fra et hold til et andet skal give en fejl meddelelse.
+Completion:
+Complete
+
+Story 13
+Som træner vil jeg gerne kunne registrere eksisterende medlemmer som konkurrencesvømmere
+Accept:
+Træneren skal kunne ændre medlemmers status til- og fra konkurrencesvømmer
+Completion:
+Complete
