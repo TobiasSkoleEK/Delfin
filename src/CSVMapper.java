@@ -30,7 +30,7 @@ public class CSVMapper {
                 + delimiter + member.getMembership();
     }
 
-    // MembershipFees
+    // MembershipFee
     public MembershipFee csvToMembershipFee(String line, List<Member> memberList) {
         String[] tokens = line.split(delimiter, -1);
         Member member = findMemberById(Integer.parseInt(tokens[0].trim()), memberList);
@@ -168,6 +168,7 @@ public class CSVMapper {
                 + delimiter + staffIDs;
     }
 
+    // Tournament
     public Tournament csvToTournament(String line){
         String[] tokens = line.split(delimiter, -1);
         String tournamentName = tokens[0];
@@ -179,6 +180,7 @@ public class CSVMapper {
         return tournament.getName() + delimiter + tournament.getDate().toString();
     }
 
+    // Finders
     private Member findMember(String name, List<Member> memberList) {
         for (Member member : memberList) {
             if (Objects.equals(member.getName(), name)) {

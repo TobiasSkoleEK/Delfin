@@ -9,13 +9,8 @@ public class Result {
     final private boolean isTournament;
     final private LocalDate date;
 
-    // for training results.csv set isTournament to FALSE.
-    public Result (String event,
-                   Member swimmer,
-                   double time,
-                   SwimDiscipline discipline,
-                   boolean isTournament,
-                   LocalDate date){
+    public Result (String event, Member swimmer, double time,
+                   SwimDiscipline discipline, boolean isTournament, LocalDate date){
         this.eventName = event;
         this.swimmer = swimmer;
         this.swimTimeInSeconds = time;
@@ -25,8 +20,6 @@ public class Result {
     }
 
     // Getters
-
-
     public double getSwimTimeInSeconds() {
         return swimTimeInSeconds;
     }
@@ -51,14 +44,11 @@ public class Result {
         return date;
     }
 
-    // To String - boolean not included in toString, if training event event name should be "Training"
-
     @Override
     public String toString() {
         return "\t Event: " + getEventName()
                 + "\t Name: " + swimmer.getName()
                 + "\t Time in Seconds: " + getSwimTimeInSeconds()
                 + "\t Discipline: " + getDiscipline();
-
     }
 }

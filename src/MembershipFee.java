@@ -62,8 +62,6 @@ public class MembershipFee {
     }
 
     // dueDate
-
-    // This function can also be used to test restance by giving a negative amount of days making it late.
     public void setDueDate (int CurrentDatePlusDays) {
         dueDate = LocalDate.now().plusDays(CurrentDatePlusDays);
     }
