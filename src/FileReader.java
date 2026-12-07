@@ -132,17 +132,17 @@ public class FileReader {
         }
     }
 
-        public List<Tournament> loadTournaments () throws IOException {
-            List<Tournament> tournaments = new ArrayList<>();
-            if (!Files.exists(tournamentPath)) {
-                return tournaments;
+    public List<Tournament> loadTournaments() throws IOException {
+        List<Tournament> tournaments = new ArrayList<>();
+        if (!Files.exists(tournamentPath)) {
+            return tournaments;
+        }
+        try (BufferedReader bufferedReader = Files.newBufferedReader(tournamentPath)) {
+            String line;
+            while ((line = bufferedReader.readLine()) != null) {
+                tournaments.add(mapper.csvToTournament(line));
             }
-            try (BufferedReader bufferedReader = Files.newBufferedReader(tournamentPath)) {
-                String line;
-                while ((line = bufferedReader.readLine()) != null) {
-                    tournaments.add(mapper.csvToTournament(line));
-                }
-                return tournaments;
-            }
+            return tournaments;
         }
     }
+}

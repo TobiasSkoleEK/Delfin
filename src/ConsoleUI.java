@@ -392,6 +392,45 @@ public class ConsoleUI {
         }
     }
 
+    private void addResult(){
+        IO.println("//Add Result//");
+
+        String eventName = IO.readln("Event name: ");
+        int memberId = Integer.parseInt(IO.readln("Member id:"));
+        Member member = delfin.findMember(memberId);
+        double swimTime = Double.parseDouble(IO.readln("Swim time: "));
+        String swimDiscipline = IO.readln("Swim discipline: ");
+
+        SwimDiscipline discipline;
+        try {
+           discipline = SwimDiscipline.valueOf(swimDiscipline);
+        } catch (IllegalArgumentException e){
+            IO.println("Error: Invalid swim discipline");
+            return;
+        }
+
+        String input = IO.readln("Is this a tournament? (y/n): ").trim().toLowerCase();
+        boolean isTournament = input.equals("y") || input.equals("yes");
+
+        LocalDate date;
+
+        try {
+            String dateInput = IO.readln("Date: ").trim();
+            dateInput = dateInput.replaceAll("\\D+", "-");  // \d = digit, \D non-digit
+            date = LocalDate.parse(dateInput);
+        } catch (DateTimeParseException e) {
+            IO.println("\tInvalid date — Use format yyyy-mm-dd");
+            return;
+        }
+
+        Result result = new Result(eventName, member, swimTime, discipline, isTournament, date);
+        delfin.addResult(result);
+    }
+
+    private void removeResult(){
+
+    }
+
     private void viewTournaments() {
         List<Tournament> tournaments = delfin.getTournamentList();
 
@@ -413,7 +452,6 @@ public class ConsoleUI {
 
         name = IO.readln("Tournament name: ");
 
-        // Birthdate
         try {
             String input = IO.readln("Tournament date: ").trim();
             input = input.replaceAll("\\D+", "-");  // \d = digit, \D non-digit
