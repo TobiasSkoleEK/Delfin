@@ -21,19 +21,11 @@ public class StaffTest {
     }
 
     @Test
-    void testGetNameCase() {
-        //act
-        String result = staff.getName();
-        //assert
-        assertEquals("paul", result);
-    }
-
-    @Test
     void testGetNameStaff() {
         //act
         String result = staff.getName();
         //assert
-        assertEquals(staff, result);
+        assertEquals("Paul", result);
     }
 
     @Test
