@@ -32,8 +32,6 @@ class ControllerTest {
         tournyMember = new Member("Per Pedersen", 2, LocalDate.now().minusYears(20), Membership.Tournament);
         staff = new Staff("Paul", 1, "password", PrivilegeLevel.Administrator);
         team = new Team(AgeGroup.Junior, SwimDiscipline.Crawl,1);
-
-
     }
 
     @Test
@@ -94,7 +92,6 @@ class ControllerTest {
         //Assert
         assertNotNull(id);
         assertEquals(youthMember.getID(), id);
-
     }
 
     @Test
@@ -157,15 +154,15 @@ class ControllerTest {
         //Arrange
         controller.addMember(seniorMember);
         controller.addMember(youthMember);
-        controller.duesList.add(new MembershipFee(seniorMember, true, LocalDate.now()));
-        controller.duesList.add(new MembershipFee(youthMember, true, LocalDate.now()));
+        controller.membershipFeeList.add(new MembershipFee(seniorMember, true, LocalDate.now()));
+        controller.membershipFeeList.add(new MembershipFee(youthMember, true, LocalDate.now()));
 
 
         //Act
         controller.createMemberDues();
 
         //Assert
-        assertEquals(2, controller.getDuesList().size());
+        assertEquals(2, controller.getMembershipFeeList().size());
     }
 
     @Test
@@ -175,7 +172,7 @@ class ControllerTest {
         controller.createMemberDues();
 
         //Act
-        List<MembershipFee> dues = controller.getDuesList();
+        List<MembershipFee> dues = controller.getMembershipFeeList();
 
         //Assert
         assertEquals(1, dues.size());
@@ -187,7 +184,7 @@ class ControllerTest {
         //Arrange
         controller.addMember(seniorMember);
         controller.createMemberDues();
-        MembershipFee fee = controller.getDuesList().get(0);
+        MembershipFee fee = controller.getMembershipFeeList().get(0);
 
         //Act
         controller.setFeeDueDate(fee, -7);
@@ -203,7 +200,7 @@ class ControllerTest {
         //Arrange
         controller.addMember(seniorMember);
         controller.createMemberDues();
-        MembershipFee fee = controller.getDuesList().get(0);
+        MembershipFee fee = controller.getMembershipFeeList().get(0);
 
         //Act
         controller.setFeePaid(fee, false);
@@ -221,7 +218,7 @@ class ControllerTest {
 
         //Act
         int totalAmount = 0;
-        for (MembershipFee fee : controller.getDuesList()){
+        for (MembershipFee fee : controller.getMembershipFeeList()){
             controller.setFeePaid(fee, true);
             totalAmount += fee.getRate();
         }
@@ -236,7 +233,7 @@ class ControllerTest {
         controller.addMember(seniorMember);
         controller.addMember(youthMember);
         controller.createMemberDues();
-        MembershipFee fee = controller.getDuesList().get(0);
+        MembershipFee fee = controller.getMembershipFeeList().get(0);
 
         //Act
         controller.setFeeDueDate(fee, -7);
@@ -253,7 +250,7 @@ class ControllerTest {
         controller.addMember(seniorMember);
         controller.addMember(youthMember);
         controller.createMemberDues();
-        MembershipFee fee = controller.getDuesList().get(0);
+        MembershipFee fee = controller.getMembershipFeeList().get(0);
 
         //Act
         controller.setFeeDueDate(fee, -7);
@@ -318,7 +315,6 @@ class ControllerTest {
         //Assert
         assertTrue(destinationTeam.getMemberList().contains(youthMember));
         assertFalse(originTeam.getMemberList().contains(youthMember));
-
     }
 
     @Test
@@ -346,8 +342,8 @@ class ControllerTest {
         controller.addMember(seniorMember);
         controller.createMemberDues();
 
-        MembershipFee fee1 = controller.getDuesList().get(0);
-        MembershipFee fee2 = controller.getDuesList().get(1);
+        MembershipFee fee1 = controller.getMembershipFeeList().get(0);
+        MembershipFee fee2 = controller.getMembershipFeeList().get(1);
 
         // Act
         controller.setFeePaid(fee1, true);
@@ -368,8 +364,8 @@ class ControllerTest {
         controller.addMember(seniorMember);
         controller.createMemberDues();
 
-        MembershipFee fee1 = controller.getDuesList().get(0);
-        MembershipFee fee2 = controller.getDuesList().get(1);
+        MembershipFee fee1 = controller.getMembershipFeeList().get(0);
+        MembershipFee fee2 = controller.getMembershipFeeList().get(1);
 
         controller.setFeePaid(fee1, true);
         controller.setFeeDueDate(fee2, -7);

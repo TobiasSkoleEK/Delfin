@@ -1,3 +1,5 @@
 public enum AgeGroup {
-    Junior, Senior, Unassigned
+    Junior,
+    Senior,
+    Unassigned
 }

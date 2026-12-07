@@ -158,7 +158,7 @@ public class ConsoleUI {
 
         Member member = new Member(name, id, birth, membership);
         delfin.addMember(member);
-        delfin.duesList.add(new MembershipFee(member, false, LocalDate.now().plusDays(14)));
+        delfin.membershipFeeList.add(new MembershipFee(member, false, LocalDate.now().plusDays(14)));
         IO.println("Member added successfully");
     }
 
@@ -253,10 +253,10 @@ public class ConsoleUI {
 
     private void viewAccounts() {
         IO.println("\n///Accounts///");
-        if (delfin.getDuesList().isEmpty()) {
+        if (delfin.getMembershipFeeList().isEmpty()) {
             IO.println("\tList is empty");
         }
-        for (MembershipFee fee : delfin.getDuesList()) {
+        for (MembershipFee fee : delfin.getMembershipFeeList()) {
             IO.println(fee);
         }
     }
@@ -285,11 +285,11 @@ public class ConsoleUI {
     private void resolvePayment() {
         IO.println("\n///Mark Payment as Paid///");
 
-        if (delfin.getDuesList().isEmpty()) {
+        if (delfin.getMembershipFeeList().isEmpty()) {
             IO.println("\tNo fees on record");
             return;
         }
-        for (MembershipFee fee : delfin.getDuesList()) {
+        for (MembershipFee fee : delfin.getMembershipFeeList()) {
             IO.println(fee);
         }
 

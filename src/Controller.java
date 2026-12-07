@@ -5,9 +5,8 @@ import java.util.List;
 
 public class Controller {
     List<Member> memberList = new ArrayList<Member>();
-    List<MembershipFee> membershipFeeList = new ArrayList<MembershipFee>();
     List<Staff> staffList = new ArrayList<Staff>();
-    List<MembershipFee> duesList = new ArrayList<MembershipFee>();
+    List<MembershipFee> membershipFeeList = new ArrayList<MembershipFee>();
     List<Team> teamList = new ArrayList<Team>();
     List<Result> resultList = new ArrayList<Result>();
     List<Tournament> tournamentList = new ArrayList<Tournament>();
@@ -86,14 +85,6 @@ public class Controller {
         return member.getID();
     }
 
-    public LocalDate getBirthDate(Member member) {
-        return member.getBirthDate();
-    }
-
-    public int getAge(Member member) {
-        return member.getAge();
-    }
-
     public Membership getMembership(Member member) {
         return member.getMembership();
     }
@@ -144,45 +135,37 @@ public class Controller {
     // --- Cashier Commands ---
 
     // Adders
-    //Clears dueList and recreates it based on member list, currently everything is paid and overdue is false
     public void createMemberDues() {
-        duesList.clear();
+        membershipFeeList.clear();
         for (Member member : memberList) {
-            duesList.add(new MembershipFee(member, false, LocalDate.now().plusDays(14)));
+            membershipFeeList.add(new MembershipFee(member, false, LocalDate.now().plusDays(14)));
         }
     }
 
     // Getters
     //Returns the list of dues
-    public List<MembershipFee> getDuesList() {
-        return duesList;
+    public List<MembershipFee> getMembershipFeeList() {
+        return membershipFeeList;
     }
 
-    //This functions creates a new list based on the duesList condition isOveDue, then returns only those
-    //where it is true giving a list of those who are late.
     public List<MembershipFee> getOverduePayments() {
-        return duesList.stream().filter(MembershipFee::isOverdue).toList();
+        return membershipFeeList.stream().filter(MembershipFee::isOverdue).toList();
     }
 
-    //This functions creates a new list based on the duesList condition isPaid, then returns only those
-    //where it is true giving a list of those who have not paid.
     public List<MembershipFee> getPaid() {
-        return duesList.stream().filter(MembershipFee::isPaid).toList();
+        return membershipFeeList.stream().filter(MembershipFee::isPaid).toList();
     }
 
     // Setters
-    //Cashier can extend dueDates or shorten them for testing
     public void setFeeDueDate(MembershipFee member, int Days) {
         member.setDueDate(Days);
     }
 
-    //Cashier can change a members.csv status to paid once paid.
     public void setFeePaid(MembershipFee member, boolean trueFalse) {
         member.setPaid(trueFalse);
     }
 
     // Functions
-    //Function to show total amount of expected dues
     public int totalPaid() {
         int total = 0;
         for (MembershipFee fee : getPaid()) {
@@ -191,7 +174,6 @@ public class Controller {
         return total;
     }
 
-    //Function to show total amount unpaid dues
     public int totalOwed() {
         int total = 0;
         for (MembershipFee fee : getOverduePayments()) {
@@ -200,7 +182,6 @@ public class Controller {
         return total;
     }
 
-    //Function to show totalOwed + totalPaid
     public int totalExpected() {
         return totalPaid() + totalOwed();
     }
@@ -225,17 +206,9 @@ public class Controller {
         return tournamentList;
     }
 
-    public Result getResult(int input){
-        return resultList.get(input);
-    }
-
-    public List<Staff> getStaffList() {
-        return staffList;
-    }
-
     // Finders
     public MembershipFee findFeeByMemberId(int id) {
-        for (MembershipFee fee : duesList) {
+        for (MembershipFee fee : membershipFeeList) {
             if (fee.getMember().getID() == id) {
                 return fee;
             }
@@ -260,15 +233,6 @@ public class Controller {
             }
         }
         return null;
-    }
-
-    public int findMemberId(String name) {
-        for (Member member : memberList) {
-            if (member.getName().equals(name)) {
-                return member.getID();
-            }
-        }
-        throw new IllegalArgumentException("Member not found: " + name);
     }
 
     // Functions

@@ -135,16 +135,6 @@ public class FileReader {
         }
     }
 
-    public void saveTournaments(List<Tournament> tournamentList) throws IOException {
-        try (BufferedWriter bufferedWriter = Files.newBufferedWriter(tournamentPath)) {
-            for (Tournament tournament : tournamentList) {
-                String line = mapper.tournamentToCsv(tournament);
-                bufferedWriter.write(line);
-                bufferedWriter.newLine();
-            }
-        }
-    }
-
     public List<Team> loadTeams(List<Member> memberList, List<Staff> staffList) throws IOException {
         List<Team> teams = new ArrayList<>();
         if (!Files.exists(teamPath)) {
@@ -156,6 +146,17 @@ public class FileReader {
                 teams.add(mapper.csvToTeam(line, memberList, staffList));
             }
             return teams;
+        }
+    }
+
+    // Tournaments
+    public void saveTournaments(List<Tournament> tournamentList) throws IOException {
+        try (BufferedWriter bufferedWriter = Files.newBufferedWriter(tournamentPath)) {
+            for (Tournament tournament : tournamentList) {
+                String line = mapper.tournamentToCsv(tournament);
+                bufferedWriter.write(line);
+                bufferedWriter.newLine();
+            }
         }
     }
 

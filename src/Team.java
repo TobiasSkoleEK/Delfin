@@ -6,8 +6,8 @@ public class Team {
     SwimDiscipline swimDiscipline;
     int id;
     List<Member> memberList;
-    List<Staff> staffList; // Has a staffList because you can have 1 or more coaches on a team
-    List<Result> resultList; // removable
+    List<Staff> staffList;
+    List<Result> resultList;
     public Team(AgeGroup ageGroup, SwimDiscipline swimDiscipline, int id) {
         this.ageGroup = ageGroup;
         this.swimDiscipline = swimDiscipline;
@@ -38,10 +38,6 @@ public class Team {
     public void removeMember(Member member) {
         memberList.remove(member);
     }
-
-//    public void addResult(Result result) {
-//        resultList.add(result);
-    //}
 
     //Getters
     public String getName() {
@@ -79,10 +75,6 @@ public class Team {
 
     public List<Staff> getStaffList() {
         return staffList;
-    }
-
-    public List<Result> getResultList() {
-        return resultList;
     }
 
     @Override
