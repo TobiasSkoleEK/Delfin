@@ -452,6 +452,7 @@ public class ConsoleUI {
 
         Result result = new Result(eventName, member, swimTime, discipline, isTournament, date);
         delfin.addResult(result);
+        IO.println("You successfully added:" + result);
     }
 
     private void removeResult(){
@@ -483,6 +484,7 @@ public class ConsoleUI {
 
         Result result = delfin.findResult(member, swimTime, date, discipline);
         delfin.removeResult(result);
+        IO.println("You successfully removed:" + result);
     }
 
     private void viewTournaments() {
