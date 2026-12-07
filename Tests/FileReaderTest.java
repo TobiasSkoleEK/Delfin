@@ -209,4 +209,82 @@ public class FileReaderTest {
         assertEquals("1,true,2026-12-12", result.getFirst());
         assertEquals("2,false,2026-12-13", result.get(1));
     }
+
+    @Test
+    void testLoadStaff() throws IOException{
+        //Arrange
+        Files.writeString(tempDir.resolve("staff.csv"), "Test Testensen,1,password,Administrator");
+        FileReader fileReader = new FileReader(tempDir, new CSVMapper());
+
+        //Act
+        List<Staff> result = fileReader.loadStaffs();
+
+        //Assert
+        assertEquals(1, result.size());
+        assertEquals("Test Testensen", result.getFirst().getName());
+        assertEquals(1, result.getFirst().getID());
+        assertEquals("password", result.getFirst().getPassword());
+        assertEquals(PrivilegeLevel.Administrator, result.getFirst().getPrivilegeLevel());
+    }
+
+    @Test
+    void testSaveStaff() throws IOException{
+        //Arrange
+        FileReader fileReader = new FileReader(tempDir, new CSVMapper());
+        Staff staff = new Staff("Paul paulsen", 1, "password", PrivilegeLevel.Administrator);
+        List<Staff> staffList = List.of(staff);
+
+
+        //Act
+        fileReader.saveStaffs(staffList);
+        List<String> result = Files.readAllLines(tempDir.resolve("staff.csv"));
+
+        //Assert
+        assertEquals(1, result.size());
+        assertEquals(("Paul paulsen,1,password," + PrivilegeLevel.Administrator), result.getFirst());
+    }
+
+    @Test
+    void testLoadTeams() throws IOException {
+        //Arrange
+        Files.writeString(tempDir.resolve("teams.csv"), "1,Junior,Crawl,1;2,1");
+        FileReader fileReader = new FileReader(tempDir, new CSVMapper());
+        Staff staff = new Staff("Paul paulsen", 1, "password", PrivilegeLevel.Administrator);
+        Member member = new Member("Test Testensen", 1, LocalDate.of(2007, 7, 7), Membership.Passive);
+        Member member1 = new Member("Seb Sebsen", 2, LocalDate.of(2007, 7, 8), Membership.Exercise);
+        List<Staff> staffList = List.of(staff);
+        List<Member> memberList = List.of(member, member1);
+
+        //Act
+        List<Team> result = fileReader.loadTeams(memberList, staffList);
+
+        //Assert
+        assertEquals(1, result.size());
+        assertEquals(1, result.getFirst().getId());
+        assertEquals(AgeGroup.Junior, result.getFirst().ageGroup);
+        assertEquals(SwimDiscipline.Crawl, result.getFirst().swimDiscipline);
+        assertEquals(2, result.getFirst().memberList.size());
+        assertEquals(1, result.getFirst().staffList.size());
+    }
+
+    @Test
+    void testSaveTeams() throws IOException{
+        //Arrange
+        FileReader fileReader = new FileReader(tempDir, new CSVMapper());
+        Staff staff = new Staff("Paul paulsen", 1, "password", PrivilegeLevel.Administrator);
+        Member member = new Member("Test Testensen", 1, LocalDate.of(2007, 7, 7), Membership.Passive);
+        Member member1 = new Member("Seb Sebsen", 2, LocalDate.of(2007, 7, 8), Membership.Exercise);
+        Team team = new Team(AgeGroup.Junior, SwimDiscipline.Crawl, 1);
+        team.addStaff(staff);
+        team.addMember(member);
+        team.addMember(member1);
+
+        //Act
+        fileReader.saveTeams((List.of(team)));
+        List<String> result = Files.readAllLines(tempDir.resolve("teams.csv"));
+
+        //Assert
+        assertEquals(1, result.size());
+        assertEquals("1," + AgeGroup.Junior + "," + SwimDiscipline.Crawl + ",1;2,1", result.getFirst());
+    }
 }
