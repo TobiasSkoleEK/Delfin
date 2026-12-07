@@ -17,10 +17,10 @@ public class ResultTimeComparatorTest {
         List<Result> results= new ArrayList<>(List.of(result1, result2));
 
         //Act
-        results.sort(new ResultDateComparator());
+        results.sort(new ResultTimeComparator());
         IO.println(results);
         //Assert
-
-        assertEquals(result1, results.get(0));
+        assertEquals(result2, results.get(0));
+        assertEquals(result1, results.get(1));
     }
 }
