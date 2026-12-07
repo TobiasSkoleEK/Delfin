@@ -68,6 +68,10 @@ public class Controller {
         tournamentList.remove(tournament);
     }
 
+    void removeResult(Result result){
+        resultList.remove(result);
+    }
+
     // Getters
     public List<Member> getMembers() {
         return memberList;
@@ -121,6 +125,15 @@ public class Controller {
             }
         }
         throw new IllegalArgumentException("Tournament name not found: " + name);
+    }
+
+    public Result findResult(Member member, double time, LocalDate date){
+        for (Result result : resultList){
+            if (result.getMember().getID() == member.getID() && Math.abs(result.getSwimTimeInSeconds() - time) < 0.001 && result.getDate().equals(date));{
+                return result;
+            }
+        }
+        throw new IllegalArgumentException("Result was not found");
     }
 
     // --- Cashier Commands ---

@@ -428,7 +428,24 @@ public class ConsoleUI {
     }
 
     private void removeResult(){
+        IO.println("\n///Remove Result///");
+        int memberId = Integer.parseInt(IO.readln("Member id:"));
+        Member member = delfin.findMember(memberId);
 
+        double swimTime = Double.parseDouble(IO.readln("Swim time: "));
+
+        LocalDate date;
+        try {
+            String dateInput = IO.readln("Date: ").trim();
+            dateInput = dateInput.replaceAll("\\D+", "-");  // \d = digit, \D non-digit
+            date = LocalDate.parse(dateInput);
+        } catch (DateTimeParseException e) {
+            IO.println("\tInvalid date — Use format yyyy-mm-dd");
+            return;
+        }
+
+        Result result = delfin.findResult(member, swimTime, date);
+        delfin.removeResult(result);
     }
 
     private void viewTournaments() {
