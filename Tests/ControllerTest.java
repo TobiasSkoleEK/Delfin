@@ -316,4 +316,19 @@ class ControllerTest {
 
     }
 
+    @Test
+    void findStaffByName() {
+        // Arrange
+        controller.addStaff(staff);
+
+        // Act
+        Staff foundStaff = controller.findStaffByName("Paul");
+
+        // Assert
+        assertNotNull(foundStaff);
+        assertEquals(staff, foundStaff);
+    }
+
+
+
 }

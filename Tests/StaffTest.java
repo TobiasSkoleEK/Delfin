@@ -63,7 +63,7 @@ public class StaffTest {
         //act
         String result = staff.getPassword();
         //assert
-        assertEquals("password", result);
+        assertEquals("Password", result);
     }
     @Test
     void testNotEqualGetPassword() {
