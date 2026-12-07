@@ -334,4 +334,26 @@ class ControllerTest {
         assertNull(controller.findStaffByName("Unknown"));
     }
 
+    @Test
+    void getPaid() {
+        // Arrange
+        controller.addMember(youthMember);
+        controller.addMember(seniorMember);
+        controller.createMemberDues();
+
+        MembershipFee fee1 = controller.getDuesList().get(0);
+        MembershipFee fee2 = controller.getDuesList().get(1);
+
+        // Act
+        controller.setFeePaid(fee1, true);
+        controller.setFeePaid(fee2, false);
+
+        List<MembershipFee> paid = controller.getPaid();
+
+        // Assert
+        assertEquals(1, paid.size());
+        assertTrue(paid.contains(fee1));
+        assertFalse(paid.contains(fee2));
+    }
+
 }
