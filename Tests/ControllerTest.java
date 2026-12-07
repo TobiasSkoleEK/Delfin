@@ -152,8 +152,8 @@ class ControllerTest {
         //Arrange
         controller.addMember(seniorMember);
         controller.addMember(youthMember);
-        controller.duesList.add(new MembershipFee(seniorMember, true, 0));
-        controller.duesList.add(new MembershipFee(youthMember, true, 0));
+        controller.duesList.add(new MembershipFee(seniorMember, true, LocalDate.now()));
+        controller.duesList.add(new MembershipFee(youthMember, true, LocalDate.now()));
 
 
         //Act
@@ -189,7 +189,7 @@ class ControllerTest {
         controller.setFeePaid(fee, false);
 
         //Assert
-        assertTrue(fee.isOverDue());
+        assertTrue(fee.isOverdue());
         assertFalse(fee.isPaid());
     }
 
@@ -238,7 +238,7 @@ class ControllerTest {
 
         //Arrange
         assertEquals(fee.getRate(), controller.totalOwed());
-        assertTrue(fee.isOverDue());
+        assertTrue(fee.isOverdue());
     }
 
     @Test

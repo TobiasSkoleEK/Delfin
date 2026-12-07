@@ -9,6 +9,7 @@ import java.util.List;
 public class FileReader {
     private final CSVMapper mapper;
     private final Path memberPath;
+    private final Path membershipFeePath;
     private final Path resultPath;
     private final Path staffPath;
     private final Path teamPath;
@@ -16,6 +17,7 @@ public class FileReader {
 
     public FileReader(Path dataDir, CSVMapper mapper) {
         this.memberPath = dataDir.resolve("members");
+        this.membershipFeePath = dataDir.resolve("membershipFees");
         this.resultPath = dataDir.resolve("results");
         this.staffPath = dataDir.resolve("staff");
         this.tournamentPath = dataDir.resolve("tournaments");
@@ -45,6 +47,31 @@ public class FileReader {
                 members.add(mapper.csvToMember(line));
             }
             return members;
+        }
+    }
+
+    // MembershipFees
+    public void saveMembershipFees(List<MembershipFee> membershipFeeList) throws IOException {
+        try (BufferedWriter bufferedWriter = Files.newBufferedWriter(membershipFeePath)) {
+            for (MembershipFee membershipFee : membershipFeeList) {
+                String line = mapper.membershipFeeToCsv(membershipFee);
+                bufferedWriter.write(line);
+                bufferedWriter.newLine();
+            }
+        }
+    }
+
+    public List<MembershipFee> loadMembershipFees(List<Member> memberList) throws IOException {
+        List<MembershipFee> membershipFees = new ArrayList<>();
+        if (!Files.exists(membershipFeePath)) {
+            return membershipFees;
+        }
+        try (BufferedReader bufferedReader = Files.newBufferedReader(membershipFeePath)) {
+            String line;
+            while ((line = bufferedReader.readLine()) != null) {
+                membershipFees.add(mapper.csvToMembershipFee(line, memberList));
+            }
+            return membershipFees;
         }
     }
 

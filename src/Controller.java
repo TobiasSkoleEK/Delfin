@@ -5,6 +5,7 @@ import java.util.List;
 
 public class Controller {
     List<Member> memberList = new ArrayList<Member>();
+    List<MembershipFee> membershipFeeList = new ArrayList<MembershipFee>();
     List<Staff> staffList = new ArrayList<Staff>();
     List<MembershipFee> duesList = new ArrayList<MembershipFee>();
     List<Team> teamList = new ArrayList<Team>();
@@ -105,6 +106,10 @@ public class Controller {
         }
         member.setMembership(membership);
         syncTeamMembership(member);
+
+        MembershipFee fee = findFeeByMemberId(id);
+        if (fee != null) { fee.updateRate(); }
+
         return true;
     }
 
@@ -143,7 +148,7 @@ public class Controller {
     public void createMemberDues() {
         duesList.clear();
         for (Member member : memberList) {
-            duesList.add(new MembershipFee(member, true, 0));
+            duesList.add(new MembershipFee(member, false, LocalDate.now().plusDays(14)));
         }
     }
 
@@ -156,7 +161,7 @@ public class Controller {
     //This functions creates a new list based on the duesList condition isOveDue, then returns only those
     //where it is true giving a list of those who are late.
     public List<MembershipFee> getOverduePayments() {
-        return duesList.stream().filter(MembershipFee::isOverDue).toList();
+        return duesList.stream().filter(MembershipFee::isOverdue).toList();
     }
 
     //This functions creates a new list based on the duesList condition isPaid, then returns only those
@@ -229,6 +234,15 @@ public class Controller {
     }
 
     // Finders
+    public MembershipFee findFeeByMemberId(int id) {
+        for (MembershipFee fee : duesList) {
+            if (fee.getMember().getID() == id) {
+                return fee;
+            }
+        }
+        return null;
+    }
+
     public Team findTeam(int id) {
         for (Team team : teamList) {
             if (team.getId() == id) {
@@ -297,9 +311,10 @@ public class Controller {
     }
 
     //CSV
-    public void loadDataFromCsv(){
+    public void loadDataFromCsv() {
         try {
             memberList = fileReader.loadMembers();
+            membershipFeeList = fileReader.loadMembershipFees(memberList);
             resultList = fileReader.loadResults(memberList);
             staffList = fileReader.loadStaffs();
             tournamentList = fileReader.loadTournaments();
@@ -309,9 +324,10 @@ public class Controller {
         }
     }
 
-    public void saveDataToCsv(){
+    public void saveDataToCsv() {
         try {
             fileReader.saveMembers(memberList);
+            fileReader.saveMembershipFees(membershipFeeList);
             fileReader.saveResults(resultList);
             fileReader.saveStaffs(staffList);
             fileReader.saveTournaments(tournamentList);

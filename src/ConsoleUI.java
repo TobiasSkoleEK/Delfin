@@ -159,6 +159,7 @@ public class ConsoleUI {
 
         Member member = new Member(name, id, birth, membership);
         delfin.addMember(member);
+        delfin.duesList.add(new MembershipFee(member, false, LocalDate.now().plusDays(14)));
         IO.println("Member added successfully");
     }
 
@@ -227,6 +228,7 @@ public class ConsoleUI {
             IO.println("2. Overdue payments");
             IO.println("3. Reports");
             IO.println("4. Projections");
+            IO.println("5. Payment");
             if (privilegeLevel == PrivilegeLevel.Administrator) {
                 IO.println("b. Back");
             }
@@ -237,6 +239,7 @@ public class ConsoleUI {
                 case "2" -> viewOverduePayments();
                 case "3" -> viewReports();
                 case "4" -> viewProjections();
+                case "5" -> resolvePayment();
                 case "b" -> {
                     if (privilegeLevel == PrivilegeLevel.Administrator) {
                         inDisplayFinance = false;
@@ -278,6 +281,40 @@ public class ConsoleUI {
     private void viewProjections() {
         IO.println("\n///Projections///");
         IO.println("Total dues expected: " + delfin.totalExpected() + " kr.");
+    }
+
+    private void resolvePayment() {
+        IO.println("\n///Mark Payment as Paid///");
+
+        if (delfin.getDuesList().isEmpty()) {
+            IO.println("\tNo fees on record");
+            return;
+        }
+        for (MembershipFee fee : delfin.getDuesList()) {
+            IO.println(fee);
+        }
+
+        int id;
+        try {
+            id = Integer.parseInt(IO.readln("Member ID: ").trim());
+        } catch (NumberFormatException e) {
+            IO.println("\tInvalid ID — must be a number.");
+            return;
+        }
+
+        MembershipFee fee = delfin.findFeeByMemberId(id);
+        if (fee == null) {
+            IO.println("\tNo fee found for member " + id);
+            return;
+        }
+
+        if (fee.isPaid()) {
+            IO.println("\tFee for " + fee.getName() + " is already paid.");
+            return;
+        }
+
+        delfin.setFeePaid(fee, true);
+        IO.println("Payment for " + fee.getName() + " (" + fee.getRate() + " kr.) marked as paid.");
     }
 
     // Trainer Menus //

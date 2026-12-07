@@ -30,6 +30,19 @@ public class CSVMapper {
                 + delimiter + member.getMembership();
     }
 
+    // MembershipFees
+    public MembershipFee csvToMembershipFee(String line, List<Member> memberList) {
+        String[] tokens = line.split(delimiter, -1);
+        Member member = findMemberById(Integer.parseInt(tokens[0].trim()), memberList);
+        boolean isPaid = Boolean.parseBoolean(tokens[1]);
+        LocalDate dueDate = LocalDate.parse(tokens[2]);
+        return new MembershipFee(member, isPaid, dueDate);
+    }
+
+    public String membershipFeeToCsv(MembershipFee membershipFee) {
+        return membershipFee.getMember().getID() + delimiter + membershipFee.isPaid() + delimiter + membershipFee.getDueDate();
+    }
+
     // Result
     public Result csvToResult(String line, List<Member> memberList) {
         String[] tokens = line.split(delimiter, -1);
