@@ -329,4 +329,9 @@ class ControllerTest {
         assertEquals(staff, foundStaff);
     }
 
+    @Test
+    void findStaffByNameNotFound() {
+        assertNull(controller.findStaffByName("Unknown"));
+    }
+
 }
