@@ -188,5 +188,25 @@ public class FileReaderTest {
         assertEquals(false, membershipFees.get(1).isOverdue());
     }
 
+    @Test
+    void testSaveMembershipFee() throws IOException{
+        //Arrange
+        Member member = new Member("Test Testensen", 1, LocalDate.of(2007, 7, 7), Membership.Passive);
+        Member member1 = new Member("Seb Sebsen", 2, LocalDate.of(2007, 7, 8), Membership.Exercise);
+        List<Member> members = new ArrayList<>();
+        members.add(member);
+        FileReader fileReader = new FileReader(tempDir, new CSVMapper());
+        List<MembershipFee> membershipFees = new ArrayList<>();
+        membershipFees.add(new MembershipFee(member, true, LocalDate.of(2026, 12, 12)));
+        membershipFees.add(new MembershipFee(member1, false, LocalDate.of(2026, 12, 13)));
 
+        //Act
+        fileReader.saveMembershipFees(membershipFees);
+        List<String> result = Files.readAllLines(tempDir.resolve("membershipFees.csv"));
+
+        //Assert
+        assertEquals(2, result.size());
+        assertEquals("1,true,2026-12-12", result.getFirst());
+        assertEquals("2,false,2026-12-13", result.get(1));
+    }
 }
